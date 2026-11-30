@@ -33,6 +33,12 @@
   --tray: #4fa3c7;
   --tray-rim: #3b88ab;
   --sand: #c9a463;
+  /* рисунок миски с влажным кормом (одинаков в обеих темах) */
+  --bowl: #d65f5f;
+  --bowl-rim: #b84a4a;
+  --meat: #9a5b3c;
+  --carrot: #f29b38;
+  --pea: #6dbb4f;
   /* текущая тема: по умолчанию светлая */
   --bg: var(--l-bg);
   --surface: var(--l-surface);
@@ -142,6 +148,12 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 .tray-sand { fill: var(--sand); }
 .tray-body { fill: var(--tray); }
 .tray-rim { fill: var(--tray-rim); }
+.bowl-icon { display: block; width: 3.5rem; height: 3rem; }
+.bowl { fill: var(--bowl); }
+.bowl-rim { fill: var(--bowl-rim); }
+.meat { fill: var(--meat); }
+.carrot { fill: var(--carrot); }
+.pea { fill: var(--pea); }
 
 #ask { background: var(--accent); color: var(--accent-contrast); }
 #ask a { color: var(--accent-contrast); }
@@ -229,7 +241,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
         <p>Расскажем о видах наполнителей и о разнице между ними, чтобы вы выбрали под свой лоток.</p>
       </article>
       <article class="card">
-        <span class="ico" aria-hidden="true">🥫</span>
+        <span class="ico" aria-hidden="true"><svg class="bowl-icon" viewBox="0 0 48 40" width="56" height="48"><rect class="meat" x="8" y="12" width="11" height="9" rx="2.5"/><rect class="meat" x="19" y="8" width="11" height="11" rx="2.5"/><rect class="meat" x="29" y="12" width="10" height="9" rx="2.5"/><circle class="carrot" cx="17" cy="11" r="3.2"/><circle class="carrot" cx="35" cy="11.5" r="2.8"/><circle class="pea" cx="12" cy="11" r="1.7"/><circle class="pea" cx="26" cy="17" r="1.8"/><circle class="pea" cx="40" cy="17" r="1.6"/><circle class="pea" cx="27" cy="7" r="1.5"/><path class="bowl" d="M4 22 H44 Q42 36 30 37 H18 Q6 36 4 22 Z"/><rect class="bowl-rim" x="2" y="19" width="44" height="5" rx="2.5"/></svg></span>
         <h3>«Какой влажный корм выбрать, чтобы ел с удовольствием и было полезно?»</h3>
         <p>Подберём по назначению (для стерилизованных, для чувствительного пищеварения, для котят и других), по любимым вкусам и по качеству.</p>
       </article>
