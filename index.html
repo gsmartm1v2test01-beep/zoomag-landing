@@ -78,6 +78,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   overflow-wrap: anywhere;
 }
 .grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0; }
+.step { display: block; font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 8px; color: var(--accent); }
 .ico { display: block; font-size: 2.5rem; line-height: 1.2; margin-bottom: 8px; }
 
 @media (min-width: 720px) {
@@ -107,13 +108,77 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   </div>
 </header>
 <section id="problem">
-  <div class="container"><!-- TASK 3 --></div>
+  <div class="container">
+    <h2>С чем к нам приходят</h2>
+    <div class="grid grid-2">
+      <article class="card">
+        <span class="ico" aria-hidden="true">🐱</span>
+        <h3>«Кошку стерилизовали. Нужен специальный корм или подойдёт обычный?»</h3>
+        <p>Уточним возраст, вес и что кошка ела раньше, и объясним, чем отличаются корма для стерилизованных.</p>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true">🐶</span>
+        <h3>«Собака склонна к полноте. Какой корм полегче?»</h3>
+        <p>Спросим про породу, вес и активность и подскажем, на что смотреть в составе.</p>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true">🧺</span>
+        <h3>«Какой наполнитель взять: комкующийся или впитывающий?»</h3>
+        <p>Расскажем о видах наполнителей и о разнице между ними, чтобы вы выбрали под свой лоток.</p>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true">🥫</span>
+        <h3>«Какой влажный корм выбрать, чтобы ел с удовольствием и было полезно?»</h3>
+        <p>Подберём по назначению (для стерилизованных, для чувствительного пищеварения, для котят и других), по любимым вкусам и по качеству.</p>
+      </article>
+    </div>
+  </div>
 </section>
 <section id="how">
-  <div class="container"><!-- TASK 3 --></div>
+  <div class="container">
+    <h2>Как мы подбираем</h2>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="step">1</span>
+        <h3>Расспросим</h3>
+        <p>Вид животного, порода, возраст, особенности здоровья, чем кормили раньше, любимые вкусы, аллергии и исключения.</p>
+      </article>
+      <article class="card">
+        <span class="step">2</span>
+        <h3>Предложим класс</h3>
+        <p>Премиум, суперпремиум или холистик, под ваш бюджет. Для сухого и для влажного корма.</p>
+      </article>
+      <article class="card">
+        <span class="step">3</span>
+        <h3>Дадим 2–3 варианта</h3>
+        <p>Из наличия, с объяснением, чем они отличаются. Влажный корм подбираем по назначению, вкусам и качеству. По наполнителям расскажем о видах, по аксессуарам уточним ценовую категорию и предложим 2–3 варианта.</p>
+      </article>
+    </div>
+  </div>
 </section>
 <section id="month">
-  <div class="container"><!-- TASK 3 --></div>
+  <div class="container">
+    <h2>Смотрим не на цену пачки, а на цену месяца</h2>
+    <p>Суточная порция у разных кормов разная, поэтому сравнивать лучше не ценник пачки, а то, сколько корм стоит в месяц для вашего питомца.</p>
+    <div class="grid grid-3">
+      <article class="card">
+        <span class="ico" aria-hidden="true">⚖️</span>
+        <h3>Порция у каждого корма своя</h3>
+        <p>Она зависит от корма и от веса питомца.</p>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true">📋</span>
+        <h3>Считаем по таблице производителя</h3>
+        <p>Берём норму для веса вашего питомца.</p>
+      </article>
+      <article class="card">
+        <span class="ico" aria-hidden="true">🧮</span>
+        <h3>Показываем, сколько выйдет в месяц</h3>
+        <p>Вы сравниваете варианты честно.</p>
+      </article>
+    </div>
+    <p><a href="#ask">Попросите посчитать для вашего питомца</a></p>
+  </div>
 </section>
 <section id="ask">
   <div class="container"><!-- TASK 4 --></div>
