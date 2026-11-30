@@ -8,7 +8,7 @@ check('problem: 4 cards 2x2', () => {
   const s = section('problem'), t = text(s);
   assert(/<h2>С чем к нам приходят<\/h2>/.test(s), 'h2');
   assert(s.includes('class="grid grid-2"') && cards(s) === 4, '4 cards in grid-2');
-  for (const q of ['Кошку стерилизовали', 'склонна к полноте', 'наполнитель', 'влажный корм'])
+  for (const q of ['Кошку стерилизовали', 'У собаки аллергия', 'наполнитель', 'влажный корм'])
     assert(t.includes(q), q);
   for (const w of ['назначени', 'вкус', 'качеств']) assert(t.includes(w), 'wet food: ' + w);
   assert(emojiOk(s), 'emoji wrapped in .ico');

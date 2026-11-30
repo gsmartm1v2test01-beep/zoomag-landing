@@ -7,18 +7,70 @@
 <meta name="description" content="Расскажите о питомце — подберём корм, наполнитель или аксессуары под его особенности и ваш бюджет.">
 <style>
 :root {
-  --bg: #fbf6e9;
-  --surface: #ffffff;
-  --text: #1f3a2b;
-  --muted: #5d6f63;
-  --accent: #2f5d3f;
-  --accent-contrast: #ffffff;
-  --on-accent-muted: #e3ece6;
+  /* светлая палитра */
+  --l-bg: #fbf6e9;
+  --l-surface: #ffffff;
+  --l-text: #1f3a2b;
+  --l-muted: #5d6f63;
+  --l-accent: #2f5d3f;
+  --l-accent-contrast: #ffffff;
+  --l-on-accent-muted: #e3ece6;
+  --l-shadow: 0 2px 12px rgba(31, 58, 43, 0.10);
+  /* тёмная палитра */
+  --d-bg: #141c17;
+  --d-surface: #1f2a23;
+  --d-text: #e8efe9;
+  --d-muted: #a9b8ad;
+  --d-accent: #86c99f;
+  --d-accent-contrast: #10231a;
+  --d-on-accent-muted: #1f3a2b;
+  --d-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  /* общие */
   --viber: #7360F2;
+  --on-viber: #ffffff;
   --radius: 16px;
-  --shadow: 0 2px 12px rgba(31, 58, 43, 0.10);
+  /* текущая тема: по умолчанию светлая */
+  --bg: var(--l-bg);
+  --surface: var(--l-surface);
+  --text: var(--l-text);
+  --muted: var(--l-muted);
+  --accent: var(--l-accent);
+  --accent-contrast: var(--l-accent-contrast);
+  --on-accent-muted: var(--l-on-accent-muted);
+  --shadow: var(--l-shadow);
+  --theme-icon: "🌙";
   color-scheme: light;
 }
+/* Тема без скриптов: по умолчанию как в системе, кнопка переключает на противоположную */
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(#theme-toggle:checked)) {
+    --bg: var(--d-bg);
+    --surface: var(--d-surface);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --accent-contrast: var(--d-accent-contrast);
+    --on-accent-muted: var(--d-on-accent-muted);
+    --shadow: var(--d-shadow);
+    --theme-icon: "☀️";
+    color-scheme: dark;
+  }
+}
+@media not all and (prefers-color-scheme: dark) {
+  :root:has(#theme-toggle:checked) {
+    --bg: var(--d-bg);
+    --surface: var(--d-surface);
+    --text: var(--d-text);
+    --muted: var(--d-muted);
+    --accent: var(--d-accent);
+    --accent-contrast: var(--d-accent-contrast);
+    --on-accent-muted: var(--d-on-accent-muted);
+    --shadow: var(--d-shadow);
+    --theme-icon: "☀️";
+    color-scheme: dark;
+  }
+}
+/* Тёмная система + нажатая кнопка: работают светлые значения из :root */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
@@ -66,7 +118,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   overflow-wrap: anywhere;
 }
 .btn-tg { background: var(--accent); color: var(--accent-contrast); }
-.btn-viber { background: var(--viber); color: var(--accent-contrast); }
+.btn-viber { background: var(--viber); color: var(--on-viber); }
 .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .eyebrow { color: var(--muted); font-size: 0.875rem; margin-bottom: 0.5em; }
 .hours { color: var(--muted); font-size: 0.9375rem; }
@@ -89,7 +141,36 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 #ask .note { font-size: 0.875rem; }
 #ask .btn { border: 2px solid var(--surface); }
 #ask .btn-tg { background: var(--surface); color: var(--accent); }
+#ask .btn-viber { color: var(--on-viber); }
 #ask .btn:focus-visible { outline-color: var(--surface); }
+
+.theme-toggle {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+.theme-btn {
+  position: absolute;
+  top: 12px; right: 12px;
+  display: flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.theme-btn::before { content: var(--theme-icon); }
+.theme-toggle:focus-visible + .theme-btn { outline: 3px solid var(--text); outline-offset: 2px; }
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+#hero { padding-top: 64px; }
 
 @media (min-width: 720px) {
   h1 { font-size: 2.5rem; }
@@ -103,6 +184,8 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 </style>
 </head>
 <body>
+<input type="checkbox" id="theme-toggle" class="theme-toggle">
+<label for="theme-toggle" class="theme-btn"><span class="visually-hidden">Сменить тему: светлая или тёмная</span></label>
 <header id="hero">
   <div class="container">
     <p class="eyebrow">ZooMag · подбираем корма с 2004 года</p>
@@ -129,8 +212,8 @@ footer { color: var(--muted); font-size: 0.9375rem; }
       </article>
       <article class="card">
         <span class="ico" aria-hidden="true">🐶</span>
-        <h3>«Собака склонна к полноте. Какой корм полегче?»</h3>
-        <p>Спросим про породу, вес и активность и подскажем, на что смотреть в составе.</p>
+        <h3>«У собаки аллергия? Какой корм подойдёт?»</h3>
+        <p>Уточним, на что реакция, и подберём корм без этих ингредиентов. Если аллергию ещё не подтвердил ветеринар — начните с него.</p>
       </article>
       <article class="card">
         <span class="ico" aria-hidden="true">🧺</span>
