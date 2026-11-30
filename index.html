@@ -81,6 +81,14 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 .step { display: block; font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 8px; color: var(--accent); }
 .ico { display: block; font-size: 2.5rem; line-height: 1.2; margin-bottom: 8px; }
 
+#ask { background: var(--accent); color: var(--accent-contrast); }
+#ask a { color: var(--accent-contrast); }
+#ask .hours, #ask .note { color: #e3ece6; }
+#ask .note { font-size: 0.875rem; }
+#ask .btn { border: 2px solid #ffffff; }
+#ask .btn-tg { background: #ffffff; color: var(--accent); }
+#ask .btn:focus-visible { outline-color: #ffffff; }
+
 @media (min-width: 720px) {
   h1 { font-size: 2.5rem; }
   h2 { font-size: 1.875rem; }
@@ -181,10 +189,23 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   </div>
 </section>
 <section id="ask">
-  <div class="container"><!-- TASK 4 --></div>
+  <div class="container">
+    <h2>Спросите сейчас — подберём за пару сообщений</h2>
+    <p>Расскажите, кто у вас, и мы начнём с пары вопросов.</p>
+    <div class="actions">
+      <a class="btn btn-tg" href="https://t.me/zoomag_by" target="_blank" rel="noopener">Написать в Telegram</a>
+      <a class="btn btn-viber" href="viber://chat?number=%2B375298559903">Написать в Viber</a>
+    </div>
+    <p class="phone">или позвоните: <a href="tel:+375298559903">+375 (29) 855-99-03</a></p>
+    <!-- ЧАСЫ ОТВЕТА -->
+    <p class="hours">Отвечаем ежедневно с 10:00 до 20:00. Написали вечером — ответим утром первыми.</p>
+    <p class="note">Мы не ставим диагнозы. При симптомах болезни обратитесь к ветеринару.</p>
+  </div>
 </section>
 <footer>
-  <div class="container"><!-- TASK 4 --></div>
+  <div class="container">
+    <p>ZooMag · <a href="https://zoomag.by" target="_blank" rel="noopener">zoomag.by</a> · с 2004 года</p>
+  </div>
 </footer>
 </body>
 </html>
