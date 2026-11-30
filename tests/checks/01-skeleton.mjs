@@ -33,3 +33,9 @@ check('css variables and rules', () => {
   assert(/\.btn\s*\{[^}]*max-width:\s*100%/.test(html), 'btn max-width');
   assert(!/\.btn\s*\{[^}]*[^-]width:\s*\d+px/.test(html), 'btn no fixed width');
 });
+check('no hex colors outside :root', () => {
+  const css = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
+  const rest = css.replace(/:root\s*\{[^}]*\}/, '');
+  const m = rest.match(/#[0-9a-fA-F]{3,8}\b/g);
+  assert(!m, 'hex outside :root: ' + (m || []).join(', '));
+});

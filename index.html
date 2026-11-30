@@ -13,6 +13,7 @@
   --muted: #5d6f63;
   --accent: #2f5d3f;
   --accent-contrast: #ffffff;
+  --on-accent-muted: #e3ece6;
   --viber: #7360F2;
   --radius: 16px;
   --shadow: 0 2px 12px rgba(31, 58, 43, 0.10);
@@ -65,7 +66,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   overflow-wrap: anywhere;
 }
 .btn-tg { background: var(--accent); color: var(--accent-contrast); }
-.btn-viber { background: var(--viber); color: #ffffff; }
+.btn-viber { background: var(--viber); color: var(--accent-contrast); }
 .btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
 .eyebrow { color: var(--muted); font-size: 0.875rem; margin-bottom: 0.5em; }
 .hours { color: var(--muted); font-size: 0.9375rem; }
@@ -84,11 +85,11 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 
 #ask { background: var(--accent); color: var(--accent-contrast); }
 #ask a { color: var(--accent-contrast); }
-#ask .hours, #ask .note { color: #e3ece6; }
+#ask .hours, #ask .note { color: var(--on-accent-muted); }
 #ask .note { font-size: 0.875rem; }
-#ask .btn { border: 2px solid #ffffff; }
-#ask .btn-tg { background: #ffffff; color: var(--accent); }
-#ask .btn:focus-visible { outline-color: #ffffff; }
+#ask .btn { border: 2px solid var(--surface); }
+#ask .btn-tg { background: var(--surface); color: var(--accent); }
+#ask .btn:focus-visible { outline-color: var(--surface); }
 
 @media (min-width: 720px) {
   h1 { font-size: 2.5rem; }
@@ -104,7 +105,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 <body>
 <header id="hero">
   <div class="container">
-    <p class="eyebrow">ZooMag · подбор корма и товаров для животных</p>
+    <p class="eyebrow">ZooMag · подбираем корма с 2004 года</p>
     <h1>Подберём корм под вашего питомца и ваш бюджет</h1>
     <p>Расскажите, кто у вас, — мы расспросим об особенностях и предложим 2–3 подходящих варианта из наличия.</p>
     <div class="actions">
@@ -116,6 +117,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
     <p class="hours">Отвечаем ежедневно с 10:00 до 20:00. Написали вечером — ответим утром первыми.</p>
   </div>
 </header>
+<main>
 <section id="problem">
   <div class="container">
     <h2>С чем к нам приходят</h2>
@@ -160,7 +162,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
       <article class="card">
         <span class="step">3</span>
         <h3>Дадим 2–3 варианта</h3>
-        <p>Из наличия, с объяснением, чем они отличаются. Влажный корм подбираем по назначению, вкусам и качеству. По наполнителям расскажем о видах, по аксессуарам уточним ценовую категорию и предложим 2–3 варианта.</p>
+        <p>Подберём 2–3 варианта из наличия и объясним разницу. По наполнителям расскажем о видах, по аксессуарам уточним ценовую категорию.</p>
       </article>
     </div>
   </div>
@@ -183,7 +185,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
       <article class="card">
         <span class="ico" aria-hidden="true">🧮</span>
         <h3>Показываем, сколько выйдет в месяц</h3>
-        <p>Вы сравниваете варианты честно.</p>
+        <p>Так сравнивать честнее.</p>
       </article>
     </div>
     <p><a href="#ask">Попросите посчитать для вашего питомца</a></p>
@@ -203,6 +205,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
     <p class="note">Мы не ставим диагнозы. При симптомах болезни обратитесь к ветеринару.</p>
   </div>
 </section>
+</main>
 <footer>
   <div class="container">
     <p>ZooMag · <a href="https://zoomag.by" target="_blank" rel="noopener">zoomag.by</a> · с 2004 года</p>
