@@ -28,6 +28,7 @@ function displayBrand(raws) {
   return titleCase(cl.find((r) => r === r.toUpperCase()));
 }
 
+const THERAPEUTIC = /при заболеван|печен|почеч|renal|hepatic|gastro|жкт|vet ?solution|мочекамен|struvite|oxalate|obesity|диабет|diabet|urinary s\/?o\b|hypoallergenic|гипоаллерген/iu;
 const YOUNG = /котят|kitten|щен|puppy|junior/i;
 function speciesOf(name) {
   if (YOUNG.test(name)) return null;
@@ -81,9 +82,11 @@ const photoFood = (t, brand, name, species, note) => ({
 });
 
 const wbCandidates = [];
+const excluded = [];
 for (const g of groups.values()) {
   const brand = displayBrand(g.rawBrands);
   const best = g.norms.reduce((a, b) => (rank[b.status] < rank[a.status] ? b : a));
+  if (THERAPEUTIC.test(g.name)) { excluded.push(`${brand} — ${g.name}`); review.push({ brand, name: g.name, species: g.species, status: 'исключён: лечебная диета', points: '', text: best.desc }); continue; }
   const matched = tables.filter((t) => t.match && t._bk === g.bk && t.species === g.species && t._inc.every((re) => re.test(g.name)) && !t._exc.some((re) => re.test(g.name)));
   if (matched.length > 1) throw new Error(`Несколько таблиц для «${brand} — ${g.name}»: ${matched.map((t) => t.key).join(', ')}`);
   if (matched.length === 1) {
@@ -141,5 +144,6 @@ for (const t of tables) console.log(` ${t.key}: ` + photoUsed.get(t.key).map((u)
 if (emptyMatch.length) console.log('Таблицы без совпадений в WB:', emptyMatch.join(', '));
 console.log(`WB: ok ${stat.ok}, спорно ${stat['спорно']}, нет ${stat['нет']}, вид не определён (строк) ${unclassified}, ok вытеснено фото ${wbSkippedByPhoto}`);
 const by = (s, sp) => ordered.filter((f) => f.source === s && (!sp || f.species === sp)).length;
+console.log(`Исключено как лечебные (${excluded.length}): ` + excluded.join(' | '));
 console.log(`В norms.json: ${ordered.length} (фото ${by('photo')}, WB ${by('wb')}; кошки ${ordered.filter((f) => f.species === 'cat').length}, собаки ${ordered.filter((f) => f.species === 'dog').length})`);
 if (process.env.DEBUG_UNCLASSIFIED) console.log(unclassifiedList.join('\n'));

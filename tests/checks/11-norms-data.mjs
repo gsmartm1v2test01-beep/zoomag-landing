@@ -32,3 +32,6 @@ check('norms: photo values', () => {
   assert(rc.variants[0].label === 'нормальная' && rc.variants[0].points[3][1] === 93, 'rc 5 kg normal 93');
   assert(!F.some(f => f.brand === 'Brit Care' && f.species === 'cat' && /delicious|anti-?hair|sensitive|urinary|indoor/i.test(f.name) && f.source === 'photo'), 'brit care others not from photo');
 });
+check('norms: no therapeutic diets', () => {
+  assert(!F.some(f => /при заболеван|печен|почеч|renal|hepatic|gastro|жкт|vet ?solution|мочекамен|obesity|hypoallergenic|гипоаллерген/iu.test(f.name)), 'no therapeutic diets');
+});

@@ -362,20 +362,6 @@
    ]
   },
   {
-   "id": "monge-dlya-koshek-pri-zabolevaniyah-pecheni",
-   "brand": "Monge",
-   "name": "для кошек при заболеваниях печени",
-   "species": "cat",
-   "source": "wb",
-   "sourceNote": "описание товара на Wildberries",
-   "variants": [
-    {
-     "label": "",
-     "points": [[2,25],[10,90]]
-    }
-   ]
-  },
-  {
    "id": "monge-cat-pfb-daily-line-sensitive-s-kuritsey",
    "brand": "Monge",
    "name": "Cat PFB Daily Line Sensitive с курицей",
