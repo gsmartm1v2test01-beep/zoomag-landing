@@ -86,18 +86,18 @@ const excluded = [];
 for (const g of groups.values()) {
   const brand = displayBrand(g.rawBrands);
   const best = g.norms.reduce((a, b) => (rank[b.status] < rank[a.status] ? b : a));
-  if (THERAPEUTIC.test(g.name)) { excluded.push(`${brand} — ${g.name}`); review.push({ brand, name: g.name, species: g.species, status: 'исключён: лечебная диета', points: '', text: best.desc }); continue; }
+  if (THERAPEUTIC.test(g.name)) { excluded.push(`${brand} — ${g.name}`); review.push({ brand, name: g.name, species: g.species, status: 'исключён: лечебная диета', points: '', text: best.desc, pairs: best.status !== 'нет' }); continue; }
   const matched = tables.filter((t) => t.match && t._bk === g.bk && t.species === g.species && t._inc.every((re) => re.test(g.name)) && !t._exc.some((re) => re.test(g.name)));
   if (matched.length > 1) throw new Error(`Несколько таблиц для «${brand} — ${g.name}»: ${matched.map((t) => t.key).join(', ')}`);
   if (matched.length === 1) {
     photoUsed.get(matched[0].key).push({ brand, name: g.name, species: g.species });
-    review.push({ brand, name: g.name, species: g.species, status: `photo:${matched[0].key}`, points: '', text: best.desc });
+    review.push({ brand, name: g.name, species: g.species, status: `photo:${matched[0].key}`, points: '', text: best.desc, pairs: best.status !== 'нет' });
     foods.push({ _t: matched[0], brand, name: g.name, species: g.species });
     continue;
   }
   stat[best.status]++;
   const status = best.status === 'ok' ? 'ok' : best.status === 'спорно' ? `спорно: ${best.reason}` : 'нет';
-  review.push({ brand, name: g.name, species: g.species, status, points: best.status === 'нет' ? '' : JSON.stringify(best.points), text: best.desc });
+  review.push({ brand, name: g.name, species: g.species, status, points: best.status === 'нет' ? '' : JSON.stringify(best.points), text: best.desc, pairs: best.status !== 'нет' });
   if (best.status === 'ok') wbCandidates.push({ brand, name: g.name, species: g.species, points: best.points });
 }
 
@@ -134,8 +134,19 @@ const ordered = out.map((f) => ({ id: f.id, brand: f.brand, name: f.name, specie
 mkdirSync(join(root, 'docs/norms'), { recursive: true });
 writeFileSync(join(root, 'data/norms.json'), JSON.stringify({ updated: UPDATED, foods: ordered }, null, 1).replace(/\[\s+(\d+),\s+(\d+)(?:,\s+(\d+))?\s+\]/g, (m, a, b, c) => '[' + a + ',' + b + (c ? ',' + c : '') + ']').replace(/\[\s+\[/g, '[[').replace(/\]\s+\]/g, ']]').replace(/\],\s+\[/g, '],[') + '\n', 'utf8');
 
+// Фрагмент описания с нормой: окно в 300 символов от ~30 символов до первой пары «вес → граммы».
+const PAIR = /\d+(?:[.,]\d+)?\s*(?:кг|килограмм\w*)[\s\S]{0,80}?\d+(?:[.,]\d+)?\s*(?:грамм\w*|гр|г)(?![а-яёА-ЯЁ])/i;
+function excerpt(text, hasPairs) {
+  const t = String(text).replace(/&#xA;|&#10;|[\r\n]+/gi, ' ').replace(/\s+/g, ' ').trim();
+  const m = hasPairs ? PAIR.exec(t) : null;
+  if (!m) return t.slice(0, 300);
+  let from = Math.max(0, m.index - 30);
+  if (from > 0) { const sp = t.indexOf(' ', from); if (sp >= 0 && sp < m.index) from = sp + 1; }
+  const end = from + 300;
+  return end >= t.length ? t.slice(from) : t.slice(from, end).replace(/\s\S*$/, '');
+}
 const q = (s) => '"' + String(s).replace(/"/g, '""').replace(/\s+/g, ' ') + '"';
-const csv = ['бренд;название;вид;статус;точки;описание'].concat(review.map((r) => [r.brand, r.name, r.species === 'cat' ? 'кошка' : 'собака', r.status, r.points, r.text.slice(0, 300)].map(q).join(';')));
+const csv = ['бренд;название;вид;статус;точки;описание'].concat(review.map((r) => [r.brand, r.name, r.species === 'cat' ? 'кошка' : 'собака', r.status, r.points, excerpt(r.text, r.pairs)].map(q).join(';')));
 writeFileSync(join(root, 'docs/norms/wb-norms-review.csv'), '\ufeff' + csv.join('\r\n') + '\r\n', 'utf8');
 
 // --- отчёт ---
