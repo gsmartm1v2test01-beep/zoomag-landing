@@ -39,7 +39,7 @@ function normFor(points, kg) {
 function formatResult(r) {
   const lo = Math.round(r.lo);
   const hi = Math.round(r.hi);
-  const fmtKg = g => (g * 30 / 1000).toFixed(1).replace('.', ',');
+  const fmtKg = g => (Math.round(g * 3 / 10) / 10).toFixed(1).replace('.', ',');
   if (lo === hi) {
     return `≈ ${lo} г в день · ≈ ${fmtKg(lo)} кг в месяц`;
   }

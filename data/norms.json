@@ -100,20 +100,6 @@
    ]
   },
   {
-   "id": "award-indoor-big-cats-iz-govyadiny",
-   "brand": "Award",
-   "name": "Indoor Big Cats из говядины",
-   "species": "cat",
-   "source": "photo",
-   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
-   "variants": [
-    {
-     "label": "",
-     "points": [[2,36,43],[3,55,65],[4,72,83],[5,80,90],[6,92,100],[7,102,115]]
-    }
-   ]
-  },
-  {
    "id": "bon-appetit-gourmand-cat-s-lososem-kuritsey-i-risom",
    "brand": "Bon Appetit",
    "name": "Gourmand Cat с лососем, курицей и рисом",
@@ -239,34 +225,6 @@
    "id": "brit-premium-dlya-sterilizovannyh-koshek-s-kuritsey",
    "brand": "Brit Premium",
    "name": "для стерилизованных кошек с курицей",
-   "species": "cat",
-   "source": "photo",
-   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
-   "variants": [
-    {
-     "label": "",
-     "points": [[2,32],[3,47],[5,69],[7,83],[8,95],[10,118]]
-    }
-   ]
-  },
-  {
-   "id": "brit-premium-cat-sensitive-s-yagnenkom-i-indeykoy",
-   "brand": "Brit Premium",
-   "name": "Cat Sensitive с ягненком и индейкой",
-   "species": "cat",
-   "source": "photo",
-   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
-   "variants": [
-    {
-     "label": "",
-     "points": [[1,15],[3,46],[5,67],[7,80],[8,92],[10,115]]
-    }
-   ]
-  },
-  {
-   "id": "brit-premium-cat-sterilised-s-utkoy-i-kuritsey",
-   "brand": "Brit Premium",
-   "name": "Cat Sterilised с уткой и курицей",
    "species": "cat",
    "source": "photo",
    "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
@@ -422,26 +380,12 @@
    ]
   },
   {
-   "id": "nature-s-protection-sterilised-cat-s-beloy-ryboy",
-   "brand": "Nature's Protection",
-   "name": "Sterilised Cat с белой рыбой",
-   "species": "cat",
-   "source": "photo",
-   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
-   "variants": [
-    {
-     "label": "",
-     "points": [[1,22],[2,46],[3,61],[4,74],[5,86],[6,97],[7,107],[8,118]]
-    }
-   ]
-  },
-  {
    "id": "nature-s-protection-sterilised-cat-s-ptitsey",
    "brand": "Nature's Protection",
    "name": "Sterilised Cat с птицей",
    "species": "cat",
    "source": "photo",
-   "sourceNote": "таблица линейки по фото упаковки, 01.12.2026",
+   "sourceNote": "фото упаковки, 01.12.2026",
    "variants": [
     {
      "label": "",

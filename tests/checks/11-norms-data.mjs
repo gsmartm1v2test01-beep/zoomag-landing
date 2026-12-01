@@ -35,3 +35,14 @@ check('norms: photo values', () => {
 check('norms: no therapeutic diets', () => {
   assert(!F.some(f => /при заболеван|печен|почеч|renal|hepatic|gastro|жкт|vet ?solution|мочекамен|obesity|hypoallergenic|гипоаллерген/iu.test(f.name)), 'no therapeutic diets');
 });
+check('norms: name aliases merge pack-size duplicates', () => {
+  const al = JSON.parse(readFileSync(new URL('../../data/name-aliases.json', import.meta.url), 'utf8'));
+  assert(al.length === 3, 'three aliases');
+  for (const a of al) {
+    assert(!F.some(f => f.name === a.from), 'alias source gone: ' + a.from);
+    assert(F.filter(f => f.name === a.to).length === 1, 'alias target once: ' + a.to);
+  }
+});
+check('norms: np sterilised photo table not applied to white-fish line', () => {
+  assert(!F.some(f => f.brand === "Nature's Protection" && f.source === 'photo' && /белой рыб/i.test(f.name)), 'no photo for белой рыбой');
+});

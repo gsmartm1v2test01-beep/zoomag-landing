@@ -14,6 +14,7 @@ const UPDATED = '2026-12-01';
 const NOTE_WB = 'описание товара на Wildberries';
 const NOTE_LINE = 'таблица линейки по фото упаковки, 01.12.2026';
 const NOTE_PACK = 'фото упаковки, 01.12.2026';
+const aliases = JSON.parse(readFileSync(join(root, 'data/name-aliases.json'), 'utf8'));
 const tables = JSON.parse(readFileSync(join(root, 'data/photo-tables.json'), 'utf8'));
 
 // --- нормализация ---
@@ -58,8 +59,10 @@ for (const r of rows) {
   const rawName = String(r[3] ?? '');
   const species = speciesOf(rawName);
   if (!species) { unclassified++; unclassifiedList.push(rawName); continue; }
-  const name = cleanName(rawName);
   const bk = brandKey(r[5]);
+  let name = cleanName(rawName);
+  const al = aliases.find((a) => a.brand === bk && a.from === name);
+  if (al) name = al.to;
   const k = `${bk}|${name}|${species}`;
   if (!groups.has(k)) groups.set(k, { bk, name, species, rawBrands: [], norms: [] });
   const g = groups.get(k);

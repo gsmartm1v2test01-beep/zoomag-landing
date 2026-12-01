@@ -28,3 +28,7 @@ check('formatResult', () => {
   eq(formatResult({ lo: 72, hi: 83 }), '≈ 72–83 г в день · ≈ 2,2–2,5 кг в месяц', 'range');
   eq(formatResult({ lo: 93, hi: 93 }), '≈ 93 г в день · ≈ 2,8 кг в месяц', 'RC 5 kg');
 });
+check('formatResult integer kg rounding', () => {
+  eq(formatResult({ lo: 85, hi: 85 }), '≈ 85 г в день · ≈ 2,6 кг в месяц', '85');
+  eq(formatResult({ lo: 45, hi: 55 }), '≈ 45–55 г в день · ≈ 1,4–1,7 кг в месяц', '45-55');
+});
