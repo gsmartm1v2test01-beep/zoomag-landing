@@ -22,3 +22,11 @@ check('wb: several rows -> спорно', () => {
 check('wb: single point -> спорно', () => {
   eq(extractNorms('Кошке весом 4 кг — 60 г в день.').status, 'спорно', 'single');
 });
+check('wb: single weight with gram range keeps both ends', () => {
+  const r = extractNorms('4 кг — 72–83 г; 5 кг — 85–95 г; 6 кг — 100–110 г');
+  eq(r.status, 'ok', 'status'); eq(r.points, [[4, 72, 83], [5, 85, 95], [6, 100, 110]], 'points');
+});
+check('wb: mixed point kinds -> спорно', () => {
+  const r = extractNorms('3 кг — 40 г; 4 кг — 50–60 г');
+  eq(r.status, 'спорно', 'status'); assert(r.reason === 'смешанные точки', r.reason);
+});

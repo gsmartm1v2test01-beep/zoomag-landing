@@ -45,19 +45,19 @@ export function extractNorms(text) {
     if (range) pts = [[w.a, g.a], [w.b, g.b ?? g.a]];
     else if (w.pre === 'более' || w.pre === 'свыше') pts = [[w.a, g.a]];
     else if (w.pre === 'до') pts = [[w.a, g.b ?? g.a]];
-    else pts = [[w.a, g.b != null ? Math.round((g.a + g.b) / 2) : g.a]];
+    else pts = [g.b != null ? [w.a, g.a, g.b] : [w.a, g.a]];
     const skipOpen = (w.pre === 'более' || w.pre === 'свыше') && points.some((p) => p[0] === w.a);
     if (skipOpen) { prevRange = false; continue; }
     for (let q = 0; q < pts.length; q++) {
-      const [pw, pg] = pts[q];
+      const pw = pts[q][0];
       const same = points.findIndex((p) => p[0] === pw);
       if (same < 0) {
         if (points.length && pw < points[points.length - 1][0]) multi = true;
-        points.push([pw, pg]);
-      } else if (points[same][1] === pg) {
+        points.push(pts[q]);
+      } else if (JSON.stringify(points[same]) === JSON.stringify(pts[q])) {
         // совпадение на стыке — то же значение
       } else if (same === points.length - 1 && q === 0 && range && prevRange) {
-        points[same] = [pw, pg]; // стык: берём значение из строки с большим весом
+        points[same] = pts[q]; // стык: берём значение из строки с большим весом
       } else multi = true;
     }
     prevRange = range;
@@ -68,9 +68,10 @@ export function extractNorms(text) {
   if (multi || /активн|телосложен|избыточн|стерилизован\S*[^.;]{0,40}\sи\s/i.test(zone)) {
     return { status: 'спорно', reason: 'несколько рядов', points };
   }
+  if (new Set(points.map((p) => p.length)).size > 1) return { status: 'спорно', reason: 'смешанные точки', points };
   if (points.length < 2) return { status: 'спорно', reason: 'одна точка', points };
   for (let i = 1; i < points.length; i++) {
-    if (points[i][1] < points[i - 1][1]) return { status: 'спорно', reason: 'граммы убывают', points };
+    if (points[i][1] < points[i - 1][1] || points[i][points[i].length - 1] < points[i - 1][points[i - 1].length - 1]) return { status: 'спорно', reason: 'граммы убывают', points };
   }
   return { status: 'ok', reason: '', points };
 }
