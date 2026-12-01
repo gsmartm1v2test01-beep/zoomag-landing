@@ -12,7 +12,7 @@ check('theme toggle without scripts', () => {
   const body = html.slice(html.indexOf('<body'));
   assert(/^<body>\s*<input type="checkbox" id="theme-toggle" class="theme-toggle">/.test(body), 'checkbox first in body');
   assert(/<label for="theme-toggle" class="theme-btn">[\s\S]*?Сменить тему[\s\S]*?<\/label>/.test(html), 'label with accessible text');
-  assert(!/<script/i.test(html), 'still no script');
+  assert(!/<script[^>]*\bsrc=/i.test(html), 'no external script');
 });
 check('dark palette: system default and manual switch', () => {
   assert(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*:root:not\(:has\(#theme-toggle:checked\)\)/.test(css), 'system dark unless toggled');

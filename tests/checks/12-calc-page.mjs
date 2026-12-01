@@ -1,0 +1,29 @@
+import { readFileSync } from 'node:fs';
+import { html, section, check } from '../lib.mjs';
+const assert = (c, m) => { if (!c) throw new Error(m); };
+const between = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b); assert(i >= 0 && j > i, a); return html.slice(i + a.length, j); };
+
+check('calc card in #month, hidden without JS', () => {
+  const s = section('month');
+  assert(/<article class="card calc" id="calc" hidden>/.test(s), 'card hidden');
+  assert(s.indexOf('id="calc"') < s.indexOf('Попросите посчитать'), 'before link');
+  assert(s.includes('Ориентир производителя для взрослых животных. Котятам, щенкам и при болезнях норма другая — спросите нас или ветеринара.'), 'note');
+  for (const id of ['calc-food', 'calc-weight', 'calc-variant', 'calc-result']) assert(s.includes(`id="${id}"`), id);
+});
+check('scripts: one inline code + one json, nothing external', () => {
+  const scripts = html.match(/<script\b[^>]*>/g) || [];
+  assert(scripts.length === 2, 'two script tags, got ' + scripts.length);
+  assert(scripts.includes('<script>'), 'plain inline script');
+  assert(scripts.includes('<script type="application/json" id="norms-data">'), 'json script');
+  assert(!/<script[^>]*\bsrc=/.test(html) && !/type="module"/.test(html), 'no src/module');
+  assert(!/\bfetch\(/.test(html), 'no fetch');
+});
+check('inlined data and code are in sync', () => {
+  const json = between('<script type="application/json" id="norms-data">', '</script>');
+  assert(!json.includes('</'), 'no </ in json');
+  const file = JSON.parse(readFileSync(new URL('../../data/norms.json', import.meta.url), 'utf8'));
+  assert(JSON.stringify(JSON.parse(json)) === JSON.stringify(file), 'json in sync');
+  const code = between('<!-- CALC:START -->', '<!-- CALC:END -->');
+  const src = readFileSync(new URL('../../src/calculator.js', import.meta.url), 'utf8');
+  assert(code.replace(/\r\n/g, '\n').includes(src.replace(/\r\n/g, '\n').trim()), 'code in sync (run node tools/build.mjs)');
+});

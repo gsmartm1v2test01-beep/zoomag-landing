@@ -17,7 +17,7 @@ check('sections in order', () => {
   assert(html.indexOf('<footer') > pos[4], 'footer last');
 });
 check('nothing external', () => {
-  assert(!/<script/i.test(html), 'no script');
+  assert(!/<script[^>]*\bsrc=/i.test(html), 'no external script');
   assert(!/<(link|img|iframe|source)\b[^>]*(src|href)="https?:/i.test(html), 'no external assets');
   assert(!/@import|url\(\s*['"]?https?:/i.test(html), 'no external css');
 });
