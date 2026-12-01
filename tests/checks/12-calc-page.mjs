@@ -36,3 +36,7 @@ check('serializeNorms escapes < so data cannot break the page', () => {
   assert(!out.includes('<'), 'no < in output');
   assert(JSON.stringify(JSON.parse(out)) === JSON.stringify(obj), 'round-trips');
 });
+
+check('hidden calc fields stay hidden despite display:block', () => {
+  assert(/\.calc-field\[hidden\]\s*\{\s*display:\s*none/.test(html), '.calc-field[hidden] rule');
+});
