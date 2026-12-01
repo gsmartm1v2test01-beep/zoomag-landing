@@ -27,3 +27,12 @@ check('inlined data and code are in sync', () => {
   const src = readFileSync(new URL('../../src/calculator.js', import.meta.url), 'utf8');
   assert(code.replace(/\r\n/g, '\n').includes(src.replace(/\r\n/g, '\n').trim()), 'code in sync (run node tools/build.mjs)');
 });
+
+const { serializeNorms } = await import(new URL('../../tools/build.mjs', import.meta.url).href).catch(() => ({}));
+check('serializeNorms escapes < so data cannot break the page', () => {
+  assert(typeof serializeNorms === 'function', 'serializeNorms exported');
+  const obj = { a: '</script><!--' };
+  const out = serializeNorms(obj);
+  assert(!out.includes('<'), 'no < in output');
+  assert(JSON.stringify(JSON.parse(out)) === JSON.stringify(obj), 'round-trips');
+});
