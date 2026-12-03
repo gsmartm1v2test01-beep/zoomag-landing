@@ -24,13 +24,21 @@ check('norms: photo values', () => {
   const m = F.find(f => f.brand === 'Monge' && f.name === 'Natural Superpremium Sterilised Monoprotein с говядиной'); assert(m && m.source === 'photo' && m.species === 'cat', 'monge cat standalone');
   for (const [b, n] of [['Monge', 'Natural Superpremium All Breeds Adult Monoprotein с ягнёнком, рисом и картофелем'], ['Almo Nature', 'Life Maintenance с говядиной'], ['Royal Canin', 'Hair & Skin Care'], ["Nature's Protection", 'Urinary Formula-S']])
     assert(F.some(f => f.brand === b && f.name === n && f.source === 'photo'), 'standalone ' + b + ' ' + n);
-  assert(F.filter(f => f.source === 'photo' && f.brand === 'Monge').length === 2, 'monge photo tables not spread to WB');
+  // Фото Monge — только свои корма: общие карточки WB («для взрослых кошек с лососем») таблицу не получают.
+  const mongePhoto = F.filter(f => f.source === 'photo' && f.brand === 'Monge');
+  assert(mongePhoto.length === 13, 'monge photo foods: 13, got ' + mongePhoto.length);
+  assert(!mongePhoto.some(f => /^для (взрослых|стерилизованных) кошек/i.test(f.name)), 'monge photo tables not spread to generic WB names');
+  assert(!mongePhoto.some(f => /pfb/i.test(f.name)), 'monge PFB cards not doubled');
   assert(JSON.stringify(m.variants[0].points) === '[[3,38],[4,46],[5,53],[6,60],[8,73]]', 'monge normal');
   const a = F.find(f => f.brand === 'Award' && f.species === 'cat'); assert(a, 'award cat');
   assert(JSON.stringify(a.variants[0].points[2]) === '[4,72,83]', 'award 4 kg');
   const rc = find('Royal Canin', /mini adult/i); assert(rc && rc.species === 'dog', 'rc mini adult');
   assert(rc.variants[0].label === 'нормальная' && rc.variants[0].points[3][1] === 93, 'rc 5 kg normal 93');
-  assert(!F.some(f => f.brand === 'Brit Care' && f.species === 'cat' && /delicious|anti-?hair|sensitive|urinary|indoor/i.test(f.name) && f.source === 'photo'), 'brit care others not from photo');
+  // Brit Care, кошки: у каждого корма своя таблица (фото 03.12.2026).
+  const bc = (re) => find('Brit Care', re);
+  assert(JSON.stringify(bc(/морской рыбой/).variants[0].points[0]) === '[3,44]', 'brit care sea fish: weight control table');
+  assert(JSON.stringify(bc(/anti-?hair/i).variants[0].points[0]) === '[3,56]', 'brit care anti-hairball own table');
+  assert(bc(/urinary/i).variants[0].points[0][1] === 43 && bc(/indoor/i).variants[0].points[0][1] === 58, 'brit care urinary, indoor own tables');
 });
 check('norms: no therapeutic diets', () => {
   assert(!F.some(f => /при заболеван|печен|почеч|renal|hepatic|gastro|жкт|vet ?solution|мочекамен|obesity|hypoallergenic|гипоаллерген/iu.test(f.name)), 'no therapeutic diets');

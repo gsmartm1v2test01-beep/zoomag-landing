@@ -230,7 +230,7 @@
   "key": "britcare-cat-sterilised-seafish-turkey",
   "brand": "Brit Care",
   "species": "cat",
-  "sourceNote": "фото упаковки, 01.12.2026",
+  "sourceNote": "фото упаковки, 03.12.2026",
   "fallbackName": "Sterilised Sea Fish & Turkey",
   "match": {
    "brand": "BRIT CARE",
@@ -246,11 +246,11 @@
   "variants": [
    {
     "label": "нормальный вес",
-    "points": [[3,56], [5,79], [7,98], [9,117], [11,133]]
+    "points": [[3,44], [5,62], [7,78], [9,92], [11,105]]
    },
    {
     "label": "склонность к полноте",
-    "points": [[3,42], [5,59], [7,74], [9,87], [11,100]]
+    "points": [[3,31], [5,43], [7,54], [9,64], [11,73]]
    }
   ]
  },
@@ -266,7 +266,8 @@
     "стерилиз|sterili"
    ],
    "exclude": [
-    "котят|kitten|щен|puppy|junior"
+    "котят|kitten|щен|puppy|junior",
+    "лосос|утк|duck"
    ]
   },
   "variants": [
@@ -287,13 +288,557 @@
    "include": [],
    "exclude": [
     "котят|kitten|щен|puppy|junior",
-    "стерилиз|sterili"
+    "стерилиз|sterili",
+    "sensitive",
+    "лосос|salmon"
    ]
   },
   "variants": [
    {
     "label": "",
     "points": [[1,15], [3,46], [5,67], [7,80], [8,92], [10,115]]
+   }
+  ]
+ },
+ {
+  "key": "monge-cat-bwild-gf-salmon",
+  "brand": "Monge",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "BWild Grain Free с лососем",
+  "match": {
+   "brand": "MONGE",
+   "include": [
+    "bwild",
+    "grain free",
+    "лосос"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,37], [4,44], [5,52], [6,58], [8,71]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,29], [4,36], [5,41], [6,47], [8,56]]
+   },
+   {
+    "label": "недостаточный вес",
+    "points": [[3,44], [4,53], [5,62], [6,70], [8,85]]
+   }
+  ]
+ },
+ {
+  "key": "monge-cat-bwild-gf-sterilised-tuna",
+  "brand": "Monge",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "BWild Grain Free Sterilised с тунцом",
+  "match": {
+   "brand": "MONGE",
+   "include": [
+    "bwild",
+    "тунц"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,38], [4,46], [5,54], [6,61], [8,74]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,31], [4,37], [5,43], [6,49], [8,59]]
+   },
+   {
+    "label": "недостаточный вес",
+    "points": [[3,46], [4,56], [5,65], [6,73], [8,89]]
+   }
+  ]
+ },
+ {
+  "key": "monge-cat-bwild-lowgrain-hare",
+  "brand": "Monge",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "BWild Low Grain с зайцем",
+  "match": {
+   "brand": "MONGE",
+   "include": [
+    "bwild",
+    "low grain",
+    "зайц"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior",
+    "pfb"
+   ]
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,35], [4,45], [5,50], [6,55], [8,70]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,30], [4,35], [5,40], [6,45], [8,55]]
+   },
+   {
+    "label": "недостаточный вес",
+    "points": [[3,45], [4,50], [5,60], [6,70], [8,80]]
+   }
+  ]
+ },
+ {
+  "key": "monge-cat-adult-monoprotein-rabbit",
+  "brand": "Monge",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "standalone": {
+   "name": "Natural Superpremium Adult Monoprotein с кроликом"
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,37], [4,45], [5,52], [6,59], [8,71]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,30], [4,36], [5,42], [6,47], [8,57]]
+   },
+   {
+    "label": "недостаточный вес",
+    "points": [[3,44], [4,54], [5,62], [6,71], [8,86]]
+   }
+  ]
+ },
+ {
+  "key": "monge-cat-adult-monoprotein-salmon",
+  "brand": "Monge",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "standalone": {
+   "name": "Natural Superpremium Adult Monoprotein с лососем"
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,41], [4,49], [5,57], [6,65], [8,78]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,33], [4,40], [5,46], [6,52], [8,63]]
+   },
+   {
+    "label": "недостаточный вес",
+    "points": [[3,49], [4,59], [5,69], [6,78], [8,94]]
+   }
+  ]
+ },
+ {
+  "key": "monge-cat-sterilised-monoprotein-duck",
+  "brand": "Monge",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "standalone": {
+   "name": "Natural Superpremium Sterilised Monoprotein с уткой"
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,39], [4,47], [5,55], [6,62], [8,75]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,31], [4,38], [5,44], [6,49], [8,60]]
+   },
+   {
+    "label": "недостаточный вес",
+    "points": [[3,47], [4,56], [5,65], [6,74], [8,90]]
+   }
+  ]
+ },
+ {
+  "key": "monge-cat-sterilised-chicken",
+  "brand": "Monge",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "standalone": {
+   "name": "Natural Superpremium Sterilised с курицей"
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,41], [4,49], [5,57], [6,65], [8,78]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,33], [4,39], [5,46], [6,52], [8,63]]
+   },
+   {
+    "label": "недостаточный вес",
+    "points": [[3,49], [4,59], [5,69], [6,78], [8,94]]
+   }
+  ]
+ },
+ {
+  "key": "monge-cat-hairball-chicken",
+  "brand": "Monge",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "standalone": {
+   "name": "Natural Superpremium Hairball с курицей"
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,36], [4,43], [5,50], [6,57], [8,69]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,28], [4,35], [5,40], [6,45], [8,55]]
+   },
+   {
+    "label": "недостаточный вес",
+    "points": [[3,43], [4,52], [5,60], [6,68], [8,82]]
+   }
+  ]
+ },
+ {
+  "key": "monge-cat-urinary-chicken",
+  "brand": "Monge",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "standalone": {
+   "name": "Natural Superpremium Urinary с курицей"
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,35], [4,42], [5,49], [6,55], [8,67]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,28], [4,34], [5,39], [6,44], [8,54]]
+   },
+   {
+    "label": "недостаточный вес",
+    "points": [[3,42], [4,51], [5,59], [6,66], [8,80]]
+   }
+  ]
+ },
+ {
+  "key": "monge-cat-light-turkey",
+  "brand": "Monge",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "standalone": {
+   "name": "Natural Superpremium Adult Light с индейкой"
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,42], [4,50], [5,60], [6,67], [8,82]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,34], [4,40], [5,48], [6,54], [8,65]]
+   },
+   {
+    "label": "недостаточный вес",
+    "points": [[3,50], [4,62], [5,72], [6,80], [8,98]]
+   }
+  ]
+ },
+ {
+  "key": "monge-dog-mini-monoprotein-salmon",
+  "brand": "Monge",
+  "species": "dog",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Mini Adult Monoprotein с лососем и рисом",
+  "match": {
+   "brand": "MONGE",
+   "include": [
+    "monoprotein",
+    "mini",
+    "лосос"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variantLabel": "Образ жизни",
+  "variants": [
+   {
+    "label": "живёт в доме",
+    "points": [[2,45], [3,61], [5,90], [8,128], [10,151], [12,173]]
+   },
+   {
+    "label": "много времени на улице",
+    "points": [[2,55], [3,75], [5,110], [8,156], [10,185], [12,212]]
+   },
+   {
+    "label": "очень активная",
+    "points": [[2,67], [3,91], [5,133], [8,189], [10,224], [12,257]]
+   }
+  ]
+ },
+ {
+  "key": "britcare-cat-sterilised-urinary",
+  "brand": "Brit Care",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Sterilised Urinary с индейкой и уткой",
+  "match": {
+   "brand": "BRIT CARE",
+   "include": [
+    "urinary"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,43], [5,61], [7,76], [9,90], [11,103]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,30], [5,42], [7,53], [9,63], [11,72]]
+   }
+  ]
+ },
+ {
+  "key": "britcare-cat-indoor",
+  "brand": "Brit Care",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Indoor Stool Odour Reduction с индейкой и лососем",
+  "match": {
+   "brand": "BRIT CARE",
+   "include": [
+    "indoor"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,58], [5,81], [7,102], [9,121], [11,138]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,43], [5,61], [7,77], [9,91], [11,104]]
+   }
+  ]
+ },
+ {
+  "key": "britcare-cat-anti-hairball",
+  "brand": "Brit Care",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Anti-Hairball с индейкой и белой рыбой",
+  "match": {
+   "brand": "BRIT CARE",
+   "include": [
+    "hairbal"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,56], [5,79], [7,98], [9,117], [11,133]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,42], [5,59], [7,74], [9,87], [11,100]]
+   }
+  ]
+ },
+ {
+  "key": "britcare-cat-delicious",
+  "brand": "Brit Care",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Delicious Taste с индейкой и уткой",
+  "match": {
+   "brand": "BRIT CARE",
+   "include": [
+    "delicitus|delicious"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,56], [5,79], [7,100], [9,118], [11,135]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,42], [5,60], [7,75], [9,88], [11,101]]
+   }
+  ]
+ },
+ {
+  "key": "britcare-cat-sensitive",
+  "brand": "Brit Care",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Sensitive с индейкой и ягнёнком",
+  "match": {
+   "brand": "BRIT CARE",
+   "include": [
+    "sensitive"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[3,55], [5,78], [7,97], [9,115], [11,132]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[3,41], [5,58], [7,73], [9,86], [11,99]]
+   }
+  ]
+ },
+ {
+  "key": "britpremium-cat-sterilised-salmon-duck",
+  "brand": "Brit Premium",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Sterilised с лососем и курицей",
+  "match": {
+   "brand": "BRIT PREMIUM",
+   "include": [
+    "стерилиз|sterili",
+    "лосос|утк|duck"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[2,32], [3,48], [5,70], [7,84], [8,96], [10,120]]
+   }
+  ]
+ },
+ {
+  "key": "britpremium-cat-adult-salmon",
+  "brand": "Brit Premium",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Adult Salmon с лососем",
+  "match": {
+   "brand": "BRIT PREMIUM",
+   "include": [
+    "лосос|salmon"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior",
+    "стерилиз|sterili"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[2,31], [3,46], [5,67], [7,80], [8,92], [10,115]]
+   }
+  ]
+ },
+ {
+  "key": "britpremium-cat-sensitive",
+  "brand": "Brit Premium",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Sensitive с ягнёнком и индейкой",
+  "match": {
+   "brand": "BRIT PREMIUM",
+   "include": [
+    "sensitive"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[2,30], [3,45], [5,66], [7,79], [8,90], [10,113]]
+   }
+  ]
+ },
+ {
+  "key": "britpremium-dog-sensitive-small",
+  "brand": "Brit Premium",
+  "species": "dog",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Dog Sensitive Adult Small с индейкой и ягнёнком",
+  "match": {
+   "brand": "BRIT PREMIUM",
+   "include": [
+    "индейк",
+    "ягн",
+    "мелких"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[1,26], [2,43], [3,58], [4,71], [5,84], [6,96], [7,107], [8,119], [9,129], [10,140]]
+   }
+  ]
+ },
+ {
+  "key": "almo-dog-life-maintenance-lamb",
+  "brand": "Almo Nature",
+  "species": "dog",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "standalone": {
+   "name": "Life Maintenance с ягнёнком"
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[1,30], [2,45], [3,45], [4,65], [5,65], [6,85], [7,85], [8,105], [9,105], [10,120]]
    }
   ]
  }
