@@ -13,3 +13,17 @@ check('picker: button in #how, link in calculator', () => {
 check('picker: secondary button style in both themes', () => {
   assert(/\.btn-pick\s*\{[^}]*border:[^}]*var\(--accent\)[^}]*\}/.test(html), '.btn-pick outlined with --accent');
 });
+
+// Тикет zoomag-mvp#22: из карточки про наполнитель — в подбор наполнителя.
+const LITTER = `${PICKER}litter.html`;
+check('picker: litter link only in the litter card', () => {
+  const problem = section('problem');
+  const card = problem.slice(problem.indexOf('tray-icon'), problem.indexOf('</article>', problem.indexOf('tray-icon')));
+  assert(card.includes(`<a href="${LITTER}">Подобрать наполнитель →</a>`), 'link in litter card');
+  assert(html.split(LITTER).length === 2, 'litter link appears once');
+  assert(text(card).includes('Расскажем о видах наполнителей'), 'litter card text untouched');
+});
+check('picker: card link is a large tap target with visible focus', () => {
+  assert(/\.card-link a\s*\{[^}]*padding:\s*12px 0[^}]*\}/.test(html), '.card-link a has 12px vertical padding');
+  assert(/\.card-link a:focus-visible\s*\{[^}]*outline/.test(html), '.card-link a has visible focus outline');
+});
