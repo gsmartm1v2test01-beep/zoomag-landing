@@ -52,5 +52,6 @@ check('norms: name aliases merge pack-size duplicates', () => {
   }
 });
 check('norms: np sterilised photo table not applied to white-fish line', () => {
-  assert(!F.some(f => f.brand === "Nature's Protection" && f.source === 'photo' && /белой рыб/i.test(f.name)), 'no photo for белой рыбой');
+  // У White Dogs и Lifestyle с белой рыбой свои таблицы с фото (04.12.2026); здесь проверяем только Sterilised.
+  assert(!F.some(f => f.brand === "Nature's Protection" && f.source === 'photo' && /sterilis/i.test(f.name) && /белой рыб/i.test(f.name)), 'no photo for Sterilised с белой рыбой');
 });
