@@ -51,6 +51,14 @@ check('norms: name aliases merge pack-size duplicates', () => {
     assert(F.filter(f => f.name === a.to).length === 1, 'alias target once: ' + a.to);
   }
 });
+check('norms: photo note carries the date of its own table', () => {
+  // Раньше у таблиц, привязанных к карточкам WB, всегда стояло 01.12.2026.
+  const date = (re) => (F.find(f => re.test(f.name)) || {}).sourceNote;
+  assert(/04\.12\.2026$/.test(date(/^Red Coat/)), 'red coat 04.12: ' + date(/^Red Coat/));
+  assert(/04\.12\.2026$/.test(date(/Rocky Plain Sterilaized/)), 'rocky plain 04.12');
+  assert(/03\.12\.2026$/.test(date(/^Sterilised Long Hair/)), 'long hair 03.12');
+  for (const f of F.filter(f => f.source === 'photo')) assert(/^(таблица линейки по )?фото упаковки, \d{2}\.\d{2}\.\d{4}$/.test(f.sourceNote), 'clean note: ' + f.id + ' — ' + f.sourceNote);
+});
 check('norms: np sterilised photo table not applied to white-fish line', () => {
   // У White Dogs и Lifestyle с белой рыбой свои таблицы с фото (04.12.2026); здесь проверяем только Sterilised.
   assert(!F.some(f => f.brand === "Nature's Protection" && f.source === 'photo' && /sterilis/i.test(f.name) && /белой рыб/i.test(f.name)), 'no photo for Sterilised с белой рыбой');

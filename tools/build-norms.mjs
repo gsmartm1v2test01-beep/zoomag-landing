@@ -12,8 +12,10 @@ if (!xlsxPath) { console.error('Использование: node tools/build-nor
 
 const UPDATED = '2026-12-01';
 const NOTE_WB = 'описание товара на Wildberries';
-const NOTE_LINE = 'таблица линейки по фото упаковки, 01.12.2026';
-const NOTE_PACK = 'фото упаковки, 01.12.2026';
+// Дата под нормой — дата съёмки этой таблицы из её sourceNote; пояснения из sourceNote покупателю не показываем.
+const photoDate = (t) => { const m = /\d{2}\.\d{2}\.\d{4}/.exec(t.sourceNote || ''); if (!m) throw new Error('нет даты в sourceNote: ' + t.key); return m[0]; };
+const NOTE_LINE = (t) => `таблица линейки по фото упаковки, ${photoDate(t)}`;
+const NOTE_PACK = (t) => `фото упаковки, ${photoDate(t)}`;
 const aliases = JSON.parse(readFileSync(join(root, 'data/name-aliases.json'), 'utf8'));
 const tables = JSON.parse(readFileSync(join(root, 'data/photo-tables.json'), 'utf8'));
 
@@ -110,10 +112,10 @@ const seen = new Set();
 const push = (f) => { const k = `${f.brand}|${f.name}|${f.species}`; if (seen.has(k)) return false; seen.add(k); out.push(f); return true; };
 const emptyMatch = [];
 for (const t of tables) {
-  if (t.standalone) { push(photoFood(t, t.brand, t.standalone.name, t.species, t.sourceNote)); photoUsed.get(t.key).push({ brand: t.brand, name: t.standalone.name, standalone: true }); continue; }
+  if (t.standalone) { push(photoFood(t, t.brand, t.standalone.name, t.species, NOTE_PACK(t))); photoUsed.get(t.key).push({ brand: t.brand, name: t.standalone.name, standalone: true }); continue; }
   const used = photoUsed.get(t.key);
-  if (!used.length) { emptyMatch.push(t.key); push(photoFood(t, t.brand, t.fallbackName, t.species, t.sourceNote)); photoUsed.get(t.key).push({ brand: t.brand, name: t.fallbackName, fallback: true }); continue; }
-  const note = used.length === 1 ? NOTE_PACK : NOTE_LINE;
+  if (!used.length) { emptyMatch.push(t.key); push(photoFood(t, t.brand, t.fallbackName, t.species, NOTE_PACK(t))); photoUsed.get(t.key).push({ brand: t.brand, name: t.fallbackName, fallback: true }); continue; }
+  const note = used.length === 1 ? NOTE_PACK(t) : NOTE_LINE(t);
   for (const u of used) push(photoFood(t, u.brand, u.name, u.species, note));
 }
 const photoCount = out.length;
