@@ -49,7 +49,9 @@ check('norms: name aliases merge pack-size duplicates', () => {
   for (const a of al) assert(!a.species || a.species === 'cat' || a.species === 'dog', 'alias species: ' + a.from);
   for (const a of al) {
     assert(!F.some(f => f.name === a.from), 'alias source gone: ' + a.from);
-    assert(F.filter(f => f.name === a.to).length === 1, 'alias target once: ' + a.to);
+    // Псевдоним с видом может вести на корм без норм: тогда его нет в калькуляторе.
+    const n = F.filter(f => f.name === a.to && (!a.species || f.species === a.species)).length;
+    assert(a.species ? n <= 1 : n === 1, 'alias target once: ' + a.to);
   }
 });
 check('norms: photo note carries the date of its own table', () => {
