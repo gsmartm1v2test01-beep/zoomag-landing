@@ -189,6 +189,73 @@
    "brand": "AWARD",
    "include": [],
    "exclude": [
+    "котят|kitten|щен|puppy|junior",
+    "urinary|крупных|big|индейк"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[2,36,43], [3,55,65], [4,72,83], [5,80,90], [6,92,100], [7,102,115]]
+   }
+  ]
+ },
+ {
+  "key": "award-cat-urinary-chicken",
+  "brand": "Award",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Urinary с курицей",
+  "match": {
+   "brand": "AWARD",
+   "include": [
+    "urinary"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[2,50,50], [3,55,65], [4,72,83], [5,80,95], [6,92,100], [7,102,115]]
+   }
+  ]
+ },
+ {
+  "key": "award-cat-big-beef-chicken",
+  "brand": "Award",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026; строки по диапазонам веса (5–6 кг и т. д.) записаны концами диапазонов, строка «12+ — 150+» не взята: меньше значения для 12 кг",
+  "fallbackName": "для кошек крупных пород с говядиной и курицей",
+  "match": {
+   "brand": "AWARD",
+   "include": [
+    "крупных|big"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[5,85], [6,93], [7,98], [8,107], [9,121], [10,134], [11,146], [12,158]]
+   }
+  ]
+ },
+ {
+  "key": "award-cat-sterilized-turkey-chicken",
+  "brand": "Award",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "для стерилизованных кошек с индейкой и курицей",
+  "match": {
+   "brand": "AWARD",
+   "include": [
+    "стерилизованных кошек с индейкой"
+   ],
+   "exclude": [
     "котят|kitten|щен|puppy|junior"
    ]
   },
@@ -196,6 +263,63 @@
    {
     "label": "",
     "points": [[2,36,43], [3,55,65], [4,72,83], [5,80,90], [6,92,100], [7,102,115]]
+   }
+  ]
+ },
+ {
+  "key": "award-cat-special-care-turkey-rabbit",
+  "brand": "Award",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026; строки по диапазонам веса записаны концами диапазонов, строка «11+» не взята",
+  "standalone": {
+   "name": "Special Care для стерилизованных кошек с индейкой и кроликом"
+  },
+  "variantLabel": "Телосложение",
+  "variants": [
+   {
+    "label": "нормальный вес",
+    "points": [[2,32], [3,42], [4,51], [5,60], [6,67], [7,74], [8,81], [9,88]]
+   },
+   {
+    "label": "склонность к полноте",
+    "points": [[2,28], [3,35], [4,36], [5,50], [6,57], [7,63], [8,69], [9,75]]
+   }
+  ]
+ },
+ {
+  "key": "award-dog-small-lamb-turkey",
+  "brand": "Award",
+  "species": "dog",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Adult small для собак с ягнёнком и индейкой",
+  "match": {
+   "brand": "AWARD",
+   "include": [
+    "small|мелких"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[1,34], [2,56], [3,75], [4,92], [5,108], [6,123], [7,135], [8,155], [9,166], [10,179]]
+   }
+  ]
+ },
+ {
+  "key": "award-dog-large-chicken-turkey",
+  "brand": "Award",
+  "species": "dog",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "standalone": {
+   "name": "Adult для собак крупных пород с курицей и индейкой"
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[30,423], [35,477], [40,527], [45,579], [50,628], [55,665], [60,698], [65,736], [70,772]]
    }
   ]
  },
@@ -1739,6 +1863,99 @@
    {
     "label": "снижение веса",
     "points": [[3,50], [4,56], [5,61], [6,66], [7,70]]
+   }
+  ]
+ },
+ {
+  "key": "dl-cat-sterilised-salmon-duck",
+  "brand": "Деревенские лакомства",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Холистик Премьер для стерилизованных кошек с лососем и уткой",
+  "match": {
+   "brand": "ДЕРЕВЕНСКИЕ ЛАКОМСТВА",
+   "include": [
+    "лососем"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[2,27], [3,36], [4,43], [5,50], [6,56], [7,62]]
+   }
+  ]
+ },
+ {
+  "key": "dl-cat-sterilised-duck",
+  "brand": "Деревенские лакомства",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Холистик Премьер для стерилизованных кошек с уткой",
+  "match": {
+   "brand": "ДЕРЕВЕНСКИЕ ЛАКОМСТВА",
+   "include": [
+    "стерилизованных кошек с уткой"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[2,27], [3,35], [4,43], [5,50], [6,56], [7,63]]
+   }
+  ]
+ },
+ {
+  "key": "dl-cat-beef-duck",
+  "brand": "Деревенские лакомства",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Холистик Премьер для кошек с говядиной и уткой",
+  "match": {
+   "brand": "ДЕРЕВЕНСКИЕ ЛАКОМСТВА",
+   "include": [
+    "говядиной"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variants": [
+   {
+    "label": "",
+    "points": [[2,27], [3,36], [4,43], [5,50], [6,57], [7,63]]
+   }
+  ]
+ },
+ {
+  "key": "dl-cat-sensitive-digestion-turkey-duck",
+  "brand": "Деревенские лакомства",
+  "species": "cat",
+  "sourceNote": "фото упаковки, 03.12.2026",
+  "fallbackName": "Холистик Премьер для кошек с чувствительным пищеварением, с индейкой и уткой",
+  "match": {
+   "brand": "ДЕРЕВЕНСКИЕ ЛАКОМСТВА",
+   "include": [
+    "пищеварени"
+   ],
+   "exclude": [
+    "котят|kitten|щен|puppy|junior"
+   ]
+  },
+  "variantLabel": "Образ жизни",
+  "variants": [
+   {
+    "label": "стерилизованная или домашняя",
+    "points": [[2,27], [3,35], [4,43], [5,49], [6,56], [7,62]]
+   },
+   {
+    "label": "активная",
+    "points": [[2,42], [3,55], [4,67], [5,78], [6,88], [7,98]]
    }
   ]
  }

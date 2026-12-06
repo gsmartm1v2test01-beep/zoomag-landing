@@ -59,11 +59,12 @@ let unclassified = 0;
 const unclassifiedList = [];
 for (const r of rows) {
   const rawName = String(r[3] ?? '');
-  const species = speciesOf(rawName);
-  if (!species) { unclassified++; unclassifiedList.push(rawName); continue; }
   const bk = brandKey(r[5]);
   let name = cleanName(rawName);
+  // Псевдоним с полем species — для карточек без «кошек/собак» в названии: вид задан по описанию WB.
   const al = aliases.find((a) => a.brand === bk && a.from === name);
+  const species = speciesOf(rawName) ?? (YOUNG.test(rawName) ? null : al?.species ?? null);
+  if (!species) { unclassified++; unclassifiedList.push(rawName); continue; }
   if (al) name = al.to;
   const k = `${bk}|${name}|${species}`;
   if (!groups.has(k)) groups.set(k, { bk, name, species, rawBrands: [], norms: [] });

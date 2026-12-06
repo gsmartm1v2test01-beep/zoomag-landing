@@ -30,7 +30,7 @@ check('norms: photo values', () => {
   assert(!mongePhoto.some(f => /^для (взрослых|стерилизованных) кошек/i.test(f.name)), 'monge photo tables not spread to generic WB names');
   assert(!mongePhoto.some(f => /pfb/i.test(f.name)), 'monge PFB cards not doubled');
   assert(JSON.stringify(m.variants[0].points) === '[[3,38],[4,46],[5,53],[6,60],[8,73]]', 'monge normal');
-  const a = F.find(f => f.brand === 'Award' && f.species === 'cat'); assert(a, 'award cat');
+  const a = F.find(f => f.brand === 'Award' && f.species === 'cat' && /hairball/i.test(f.name)); assert(a, 'award cat');
   assert(JSON.stringify(a.variants[0].points[2]) === '[4,72,83]', 'award 4 kg');
   const rc = find('Royal Canin', /mini adult/i); assert(rc && rc.species === 'dog', 'rc mini adult');
   assert(rc.variants[0].label === 'нормальная' && rc.variants[0].points[3][1] === 93, 'rc 5 kg normal 93');
@@ -45,7 +45,8 @@ check('norms: no therapeutic diets', () => {
 });
 check('norms: name aliases merge pack-size duplicates', () => {
   const al = JSON.parse(readFileSync(new URL('../../data/name-aliases.json', import.meta.url), 'utf8'));
-  assert(al.length === 3, 'three aliases');
+  assert(al.length >= 3, 'aliases present');
+  for (const a of al) assert(!a.species || a.species === 'cat' || a.species === 'dog', 'alias species: ' + a.from);
   for (const a of al) {
     assert(!F.some(f => f.name === a.from), 'alias source gone: ' + a.from);
     assert(F.filter(f => f.name === a.to).length === 1, 'alias target once: ' + a.to);
@@ -58,6 +59,25 @@ check('norms: photo note carries the date of its own table', () => {
   assert(/04\.12\.2026$/.test(date(/Rocky Plain Sterilaized/)), 'rocky plain 04.12');
   assert(/03\.12\.2026$/.test(date(/^Sterilised Long Hair/)), 'long hair 03.12');
   for (const f of F.filter(f => f.source === 'photo')) assert(/^(таблица линейки по )?фото упаковки, \d{2}\.\d{2}\.\d{4}$/.test(f.sourceNote), 'clean note: ' + f.id + ' — ' + f.sourceNote);
+});
+check('norms: award own tables from photos 03.12.2026', () => {
+  const aw = (sp, re) => F.find(f => f.brand === 'Award' && f.species === sp && re.test(f.name));
+  const pts = (f) => JSON.stringify(f && f.variants[0].points);
+  assert(pts(aw('cat', /urinary/i)).startsWith('[[2,50,50]'), 'urinary own table: ' + pts(aw('cat', /urinary/i)));
+  assert(pts(aw('cat', /крупных/)).startsWith('[[5,85],[6,93]'), 'big cats own table');
+  assert(pts(aw('cat', /white|белой рыб/i)).startsWith('[[2,36,43]'), 'sterilized white fish keeps line table');
+  assert(pts(aw('dog', /small/i)) === '[[1,34],[2,56],[3,75],[4,92],[5,108],[6,123],[7,135],[8,155],[9,166],[10,179]]', 'small dog table');
+  const sc = aw('cat', /special care/i); assert(sc && sc.variants.length === 2 && sc.variants[1].points[0][1] === 28, 'special care two variants');
+  assert(aw('dog', /крупных пород с курицей/), 'standalone award large dog');
+  // Карточка WB «Sterilized из индейка» без вида в названии: вид и название — из name-aliases.json.
+  assert(pts(aw('cat', /стерилизованных кошек с индейкой и курицей/)).startsWith('[[2,36,43]'), 'award sterilized turkey from WB card');
+});
+check('norms: holistic premier (Деревенские лакомства) from photos 03.12.2026', () => {
+  const dl = F.filter(f => f.brand === 'Деревенские лакомства' && f.source === 'photo');
+  assert(dl.length === 4 && dl.every(f => f.species === 'cat'), 'four cat foods, got ' + dl.length);
+  const sens = dl.find(f => /пищеварени/.test(f.name));
+  assert(sens.variants.length === 2 && JSON.stringify(sens.variants[1].points[5]) === '[7,98]', 'sensitive: active variant');
+  assert(JSON.stringify(dl.find(f => /говядиной/.test(f.name)).variants[0].points) === '[[2,27],[3,36],[4,43],[5,50],[6,57],[7,63]]', 'beef & duck');
 });
 check('norms: np sterilised photo table not applied to white-fish line', () => {
   // У White Dogs и Lifestyle с белой рыбой свои таблицы с фото (04.12.2026); здесь проверяем только Sterilised.
