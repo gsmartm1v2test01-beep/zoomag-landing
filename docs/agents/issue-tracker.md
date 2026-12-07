@@ -1,6 +1,6 @@
 # Issue tracker: GitHub
 
-Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all operations.
+Issues and specs for this repo live as GitHub issues in a **different repo**: `gsmartm1v2test01-beep/zoomag-mvp`. This repo (`zoomag-landing`) has no issues of its own. Use the `gh` CLI for all operations and pass `-R gsmartm1v2test01-beep/zoomag-mvp` to every `gh issue` / `gh pr` / `gh api` call below; in commit messages, refer to issues as `zoomag-mvp#<n>`.
 
 ## Conventions
 
@@ -12,7 +12,7 @@ Issues and specs for this repo live as GitHub issues. Use the `gh` CLI for all o
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
 - **Close**: `gh issue close <number> --comment "..."`
 
-Infer the repo from `git remote -v`; `gh` does this automatically when run inside a clone.
+Do **not** infer the repo from `git remote -v`: inside this clone `gh` would default to `zoomag-landing`, which has no issues. Always pass `-R gsmartm1v2test01-beep/zoomag-mvp`. In `gh api` paths, `<owner>/<repo>` is `gsmartm1v2test01-beep/zoomag-mvp`.
 
 ## Pull requests as a triage surface
 

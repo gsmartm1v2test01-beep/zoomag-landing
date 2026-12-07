@@ -48,7 +48,9 @@ https://gsmartm1v2test01-beep.github.io/zoomag-landing/
 
 ### Как мы работаем
 
-- Каждая задача заводится как issue в GitHub этого репозитория.
+- Каждая задача заводится как issue в соседнем репозитории
+  [zoomag-mvp](https://github.com/gsmartm1v2test01-beep/zoomag-mvp/issues),
+  в том числе задачи по лендингу. В этом репозитории issues не ведутся.
 - Одна задача = одна новая сессия Claude Code. Открываем свежую сессию, даём номер
   issue, делаем, проверяем, коммитим и пушим. Следующую задачу берём уже в новой
   сессии.
@@ -59,7 +61,7 @@ https://gsmartm1v2test01-beep.github.io/zoomag-landing/
 
 ### Issue tracker
 
-Задачи живут в GitHub Issues этого репозитория (`gh` CLI). See `docs/agents/issue-tracker.md`.
+Задачи живут в GitHub Issues репозитория `gsmartm1v2test01-beep/zoomag-mvp`, не этого (`gh` CLI с `-R`). See `docs/agents/issue-tracker.md`.
 
 ### Triage labels
 
