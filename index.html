@@ -8,28 +8,45 @@
 <meta name="description" content="Расскажите о питомце — подберём корм, наполнитель или аксессуары под его особенности и ваш бюджет.">
 <style>
 :root {
-  /* светлая палитра */
-  --l-bg: #fbf6e9;
+  /* светлая палитра: дизайн-система Apple (белые и «пергаментные» полосы во всю ширину,
+     тёмная плитка, единственный синий Action Blue на всём кликабельном) */
+  --l-bg: #ffffff;
+  --l-alt: #f5f5f7;
   --l-surface: #ffffff;
-  --l-text: #1f3a2b;
-  --l-muted: #5d6f63;
-  --l-accent: #2f5d3f;
+  --l-line: rgba(0, 0, 0, 0.08);
+  --l-field: #6e6e73;
+  --l-text: #1d1d1f;
+  --l-muted: #6e6e73;
+  --l-accent: #0066cc;
   --l-accent-contrast: #ffffff;
-  --l-on-accent-muted: #e3ece6;
-  --l-shadow: 0 2px 12px rgba(31, 58, 43, 0.10);
-  /* тёмная палитра */
-  --d-bg: #141c17;
-  --d-surface: #1f2a23;
-  --d-text: #e8efe9;
-  --d-muted: #a9b8ad;
-  --d-accent: #86c99f;
-  --d-accent-contrast: #10231a;
-  --d-on-accent-muted: #1f3a2b;
-  --d-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+  --l-on-accent-muted: #cccccc;
+  --l-link: #0066cc;
+  --l-chip: rgba(210, 210, 215, 0.64);
+  --l-shadow: none;
+  /* тёмная палитра: чёрный «void» и почти-чёрные плитки Apple */
+  --d-bg: #000000;
+  --d-alt: #161617;
+  --d-surface: #1d1d1f;
+  --d-line: rgba(255, 255, 255, 0.12);
+  --d-field: #a1a1a6;
+  --d-text: #f5f5f7;
+  --d-muted: #a1a1a6;
+  --d-accent: #0071e3;
+  --d-accent-contrast: #ffffff;
+  --d-on-accent-muted: #cccccc;
+  --d-link: #2997ff;
+  --d-chip: rgba(66, 66, 69, 0.72);
+  --d-shadow: none;
+  /* тёмная плитка «Спросите сейчас» — одинакова в обеих темах */
+  --tile: #272729;
+  --on-tile: #ffffff;
+  --tile-muted: #cccccc;
+  --tile-link: #2997ff;
   /* общие */
   --viber: #7360F2;
   --on-viber: #ffffff;
-  --radius: 16px;
+  --radius: 18px;
+  --pill: 9999px;
   /* рисунок лотка (одинаков в обеих темах) */
   --tray: #4fa3c7;
   --tray-rim: #3b88ab;
@@ -42,7 +59,12 @@
   --pea: #6dbb4f;
   /* текущая тема: по умолчанию светлая */
   --bg: var(--l-bg);
+  --alt: var(--l-alt);
   --surface: var(--l-surface);
+  --line: var(--l-line);
+  --field: var(--l-field);
+  --link: var(--l-link);
+  --chip: var(--l-chip);
   --text: var(--l-text);
   --muted: var(--l-muted);
   --accent: var(--l-accent);
@@ -56,7 +78,12 @@
 @media (prefers-color-scheme: dark) {
   :root:not(:has(#theme-toggle:checked)) {
     --bg: var(--d-bg);
+    --alt: var(--d-alt);
     --surface: var(--d-surface);
+    --line: var(--d-line);
+    --field: var(--d-field);
+    --link: var(--d-link);
+    --chip: var(--d-chip);
     --text: var(--d-text);
     --muted: var(--d-muted);
     --accent: var(--d-accent);
@@ -70,7 +97,12 @@
 @media not all and (prefers-color-scheme: dark) {
   :root:has(#theme-toggle:checked) {
     --bg: var(--d-bg);
+    --alt: var(--d-alt);
     --surface: var(--d-surface);
+    --line: var(--d-line);
+    --field: var(--d-field);
+    --link: var(--d-link);
+    --chip: var(--d-chip);
     --text: var(--d-text);
     --muted: var(--d-muted);
     --accent: var(--d-accent);
@@ -90,20 +122,24 @@ body {
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 1.0625rem;
-  line-height: 1.5;
+  line-height: 1.47;
+  letter-spacing: -0.022em;
 }
 h1, h2, h3, p { margin: 0 0 0.75em; overflow-wrap: anywhere; }
-h1 { font-size: 1.75rem; line-height: 1.2; }
-h2 { font-size: 1.5rem; line-height: 1.25; }
-h3 { font-size: 1.125rem; line-height: 1.3; }
-a { color: var(--accent); }
+/* Заголовки Apple: полужирные, плотные, со сжатым трекингом */
+h1, h2, h3 { font-weight: 600; }
+h1 { font-size: 2.25rem; line-height: 1.07; letter-spacing: -0.02em; }
+h2 { font-size: 1.75rem; line-height: 1.1; letter-spacing: -0.015em; }
+h3 { font-size: 1.0625rem; line-height: 1.24; }
+a { color: var(--link); text-underline-offset: 3px; }
 
 .container {
   max-width: 960px;
   margin: 0 auto;
   padding: 0 16px;
 }
-header, section, footer { padding: 40px 0; }
+header, section, footer { padding: 56px 0; }
+#problem, #month, footer { background: var(--alt); }
 footer { color: var(--muted); font-size: 0.9375rem; }
 
 .actions {
@@ -120,7 +156,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   min-height: 48px;
   max-width: 100%;
   padding: 12px 24px;
-  border-radius: var(--radius);
+  border-radius: var(--pill);
   font: inherit;
   font-size: 1.1875rem;
   font-weight: 700;
@@ -130,12 +166,12 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 }
 .btn-tg { background: var(--accent); color: var(--accent-contrast); }
 .btn-viber { background: var(--viber); color: var(--on-viber); }
-.btn-pick { background: transparent; color: var(--accent); border: 2px solid var(--accent); }
-.btn:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+.btn-pick { background: var(--surface); color: var(--link); border: 2px solid var(--accent); }
+.btn:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 /* Ссылка внизу карточки (подбор наполнителя): палец попадает, фокус с клавиатуры виден. */
 .card-link { margin: 8px 0 0; font-weight: 700; }
 .card-link a { display: inline-block; padding: 12px 0; }
-.card-link a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.card-link a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .eyebrow { color: var(--muted); font-size: 0.9375rem; margin-bottom: 0.5em; }
 .hours { color: var(--muted); font-size: 0.9375rem; }
 .phone { margin-top: 4px; }
@@ -144,13 +180,14 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 
 .card {
   background: var(--surface);
+  border: 1px solid var(--line);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 20px;
+  padding: 24px;
   overflow-wrap: anywhere;
 }
-.grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin: 20px 0; }
-.step { display: block; font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin-bottom: 8px; color: var(--accent); }
+.grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 32px 0; }
+.step { display: block; font-size: 2.5rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--link); }
 .ico { display: block; font-size: 2.5rem; line-height: 1.2; margin-bottom: 8px; }
 .tray-icon { display: block; width: 3.5rem; height: 3rem; }
 .tray-sand { fill: var(--sand); }
@@ -163,14 +200,15 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 .carrot { fill: var(--carrot); }
 .pea { fill: var(--pea); }
 
-#ask { background: var(--accent); color: var(--accent-contrast); }
-#ask a { color: var(--accent-contrast); }
-#ask .hours, #ask .note { color: var(--on-accent-muted); }
+/* «Спросите сейчас» — тёмная продуктовая плитка Apple, текст по центру */
+#ask { background: var(--tile); color: var(--on-tile); text-align: center; }
+#ask a { color: var(--tile-link); }
+#ask .hours, #ask .note { color: var(--tile-muted); }
 #ask .note { font-size: 0.9375rem; }
-#ask .btn { border: 2px solid var(--surface); }
-#ask .btn-tg { background: var(--surface); color: var(--accent); }
+#ask .actions { justify-content: center; }
+#ask .btn-tg { color: var(--accent-contrast); }
 #ask .btn-viber { color: var(--on-viber); }
-#ask .btn:focus-visible { outline-color: var(--surface); }
+#ask .btn:focus-visible { outline-color: var(--tile-link); }
 
 .theme-toggle {
   position: absolute;
@@ -184,8 +222,8 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px;
   border-radius: 50%;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  background: var(--chip);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
   cursor: pointer;
   font-size: 1.375rem;
   line-height: 1;
@@ -204,7 +242,9 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   margin: -1px; padding: 0; border: 0;
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
-#hero { padding-top: 64px; }
+#hero { padding-top: 72px; text-align: center; }
+#hero .actions { justify-content: center; }
+#hero h1 + p { font-size: 1.3125rem; line-height: 1.19; letter-spacing: 0.01em; }
 .calc { margin: 20px 0; }
 .calc-species { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0; }
 .calc-species label { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
@@ -212,23 +252,25 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 .calc-field[hidden] { display: none; }
 .calc-field select, .calc-field input {
   display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 12px;
-  background: var(--bg); color: var(--text); border: 2px solid var(--muted); border-radius: 12px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--field); border-radius: 12px;
   font: inherit;
 }
 .calc-field select:focus-visible, .calc-field input:focus-visible,
-.calc-species input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.calc-species input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.calc-species input { accent-color: var(--accent); }
 .calc-chosen { margin: -4px 0 12px; font-size: 0.9375rem; color: var(--muted); }
 .calc-chosen:empty { display: none; }
-.calc-result { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin: 16px 0 8px; }
+.calc-result { font-size: 1.3125rem; font-weight: 600; color: var(--text); margin: 16px 0 8px; }
 .calc-result.calc-hint { font-size: 1rem; font-weight: 400; color: var(--muted); }
 .calc-source { font-size: 0.9375rem; color: var(--muted); margin: 4px 0; }
 .calc-note { font-size: 0.9375rem; color: var(--muted); margin: 8px 0 0; }
 
 @media (min-width: 720px) {
-  h1 { font-size: 2.5rem; }
-  h2 { font-size: 1.875rem; }
+  h1 { font-size: 3.5rem; }
+  h2 { font-size: 2.5rem; }
   .container { padding: 0 20px; }
-  header, section, footer { padding: 56px 0; }
+  header, section, footer { padding: 80px 0; }
+  #hero { padding-top: 96px; }
   .actions { flex-direction: row; }
   .grid-2 { grid-template-columns: repeat(2, 1fr); }
   .grid-3 { grid-template-columns: repeat(3, 1fr); }
