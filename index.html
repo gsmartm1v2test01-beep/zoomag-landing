@@ -19,7 +19,6 @@
   --l-muted: #6e6e73;
   --l-accent: #0066cc;
   --l-accent-contrast: #ffffff;
-  --l-on-accent-muted: #cccccc;
   --l-link: #0066cc;
   --l-chip: rgba(210, 210, 215, 0.64);
   --l-shadow: none;
@@ -33,7 +32,6 @@
   --d-muted: #a1a1a6;
   --d-accent: #0071e3;
   --d-accent-contrast: #ffffff;
-  --d-on-accent-muted: #cccccc;
   --d-link: #2997ff;
   --d-chip: rgba(66, 66, 69, 0.72);
   --d-shadow: none;
@@ -69,7 +67,6 @@
   --muted: var(--l-muted);
   --accent: var(--l-accent);
   --accent-contrast: var(--l-accent-contrast);
-  --on-accent-muted: var(--l-on-accent-muted);
   --shadow: var(--l-shadow);
   --theme-icon: "🌙";
   color-scheme: light;
@@ -88,7 +85,6 @@
     --muted: var(--d-muted);
     --accent: var(--d-accent);
     --accent-contrast: var(--d-accent-contrast);
-    --on-accent-muted: var(--d-on-accent-muted);
     --shadow: var(--d-shadow);
     --theme-icon: "☀️";
     color-scheme: dark;
@@ -107,7 +103,6 @@
     --muted: var(--d-muted);
     --accent: var(--d-accent);
     --accent-contrast: var(--d-accent-contrast);
-    --on-accent-muted: var(--d-on-accent-muted);
     --shadow: var(--d-shadow);
     --theme-icon: "☀️";
     color-scheme: dark;
@@ -256,7 +251,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   font: inherit;
 }
 .calc-field select:focus-visible, .calc-field input:focus-visible,
-.calc-species input:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.calc-species input:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .calc-species input { accent-color: var(--accent); }
 .calc-chosen { margin: -4px 0 12px; font-size: 0.9375rem; color: var(--muted); }
 .calc-chosen:empty { display: none; }
