@@ -36,7 +36,7 @@ function page() {
   const ids = {
     calc: el('article'), 'calc-food': select(), 'calc-weight': Object.assign(el('input'), { value: '' }),
     'calc-variant-wrap': el('label'), 'calc-variant-label': el('span'), 'calc-variant': select(),
-    'calc-result': el('p'), 'calc-source': el('p'), 'calc-chosen': el('p'),
+    'calc-result': el('p'), 'calc-source': el('p'), 'calc-chosen': el('p'), 'calc-variant-chosen': el('p'),
   };
   const species = [{ value: 'cat', checked: true, addEventListener() {} }, { value: 'dog', checked: false, addEventListener() {} }];
   return {
@@ -70,4 +70,24 @@ check('calc: full name of the chosen food under the field, follows the choice', 
   ids['calc-food'].value = 'b';
   ids['calc-food'].fire('change');
   assert(chosen.textContent === 'Деревенские лакомства — Холистик Премьер для кошек с курицей', 'after change: ' + chosen.textContent);
+});
+
+const twoVariants = { foods: [
+  { id: 'c', brand: 'Монже', name: 'для взрослых кошек', species: 'cat', sourceNote: 'фото упаковки, 03.12.2026', variantLabel: 'Образ жизни',
+    variants: [{ label: 'стерилизованная или домашняя кошка', points: v[0].points }, { label: 'активная кошка, гуляет на улице', points: v[0].points }] },
+  { id: 'd', brand: 'Монже', name: 'для котят', species: 'cat', sourceNote: 'фото упаковки, 03.12.2026', variants: v },
+] };
+check('calc: full text of the chosen variant under its field, follows the choice', () => {
+  const { ids, doc } = page();
+  initCalculator(doc, twoVariants);
+  const chosen = ids['calc-variant-chosen'];
+  ids['calc-food'].value = 'c';
+  ids['calc-food'].fire('change');
+  assert(chosen.textContent === 'стерилизованная или домашняя кошка', 'initial: ' + chosen.textContent);
+  ids['calc-variant'].value = '1';
+  ids['calc-variant'].fire('change');
+  assert(chosen.textContent === 'активная кошка, гуляет на улице', 'after change: ' + chosen.textContent);
+  ids['calc-food'].value = 'd';
+  ids['calc-food'].fire('change');
+  assert(chosen.textContent === '', 'cleared for a food without variants: ' + chosen.textContent);
 });

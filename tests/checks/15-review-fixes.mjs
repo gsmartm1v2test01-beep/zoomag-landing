@@ -21,6 +21,14 @@ check('calc: full name of the chosen food right under the food field', () => {
   assert(/<p class="calc-chosen" id="calc-chosen"><\/p>/.test(s), 'empty paragraph filled by script');
 });
 
+check('calc: full text of the chosen variant right under the variant field', () => {
+  const s = section('calc');
+  const i = s.indexOf('id="calc-variant-wrap"'), j = s.indexOf('id="calc-variant-chosen"'), k = s.indexOf('id="calc-result"');
+  assert(i >= 0 && j > i && j < k, 'calc-variant-chosen between variant field and result');
+  assert(/<p class="calc-chosen" id="calc-variant-chosen"><\/p>/.test(s), 'empty paragraph filled by script');
+  assert(/\.calc-chosen:empty\s*\{\s*display:\s*none/.test(css), 'empty line takes no space');
+});
+
 check('phone and footer links are at least 44px tall for a finger', () => {
   const b = rule('.phone a, footer a');
   assert(/display:\s*inline-flex/.test(b) && /align-items:\s*center/.test(b), 'inline-flex, centered');
