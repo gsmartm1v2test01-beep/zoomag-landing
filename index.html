@@ -230,7 +230,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   .theme-name-dark { display: none; }
   .theme-name-light { display: block; }
 }
-.theme-toggle:focus-visible + .theme-btn { outline: 3px solid var(--text); outline-offset: 2px; }
+.theme-toggle:focus-visible + .theme-btn { outline: 3px solid var(--link); outline-offset: 2px; }
 .visually-hidden {
   position: absolute;
   width: 1px; height: 1px;
@@ -246,8 +246,8 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 .calc-field { display: block; margin: 12px 0; }
 .calc-field[hidden] { display: none; }
 .calc-field select, .calc-field input {
-  display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 12px;
-  background: var(--surface); color: var(--text); border: 1px solid var(--field); border-radius: 12px;
+  display: block; width: 100%; min-height: 48px; margin-top: 4px; padding: 8px 20px;
+  background: var(--surface); color: var(--text); border: 1px solid var(--field); border-radius: var(--pill);
   font: inherit;
 }
 .calc-field select:focus-visible, .calc-field input:focus-visible,
