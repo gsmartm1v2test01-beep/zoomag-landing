@@ -11,7 +11,7 @@ check('dog card is about allergy, with vet first', () => {
 check('theme toggle without scripts', () => {
   const body = html.slice(html.indexOf('<body'));
   assert(/^<body>\s*<input type="checkbox" id="theme-toggle" class="theme-toggle">/.test(body), 'checkbox first in body');
-  assert(/<label for="theme-toggle" class="theme-btn">[\s\S]*?Сменить тему[\s\S]*?<\/label>/.test(html), 'label with accessible text');
+  assert(/<label for="theme-toggle" class="theme-btn">[\s\S]*?Тёмная тема[\s\S]*?Светлая тема[\s\S]*?<\/label>/.test(html), 'label with accessible text');
   assert(!/<script[^>]*\bsrc=/i.test(html), 'no external script');
 });
 check('dark palette: system default and manual switch', () => {

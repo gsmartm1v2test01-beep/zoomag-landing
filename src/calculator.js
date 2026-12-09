@@ -56,6 +56,7 @@ function initCalculator(doc, data) {
   const variantSel = doc.getElementById('calc-variant');
   const resultEl = doc.getElementById('calc-result');
   const sourceEl = doc.getElementById('calc-source');
+  const chosenEl = doc.getElementById('calc-chosen');
   const speciesEls = Array.from(doc.querySelectorAll('input[name="species"]'));
   if (!card || !foodSel || !weightEl || !variantSel || !resultEl) return;
 
@@ -81,13 +82,15 @@ function initCalculator(doc, data) {
         foodSel.appendChild(group);
         groupBrand = f.brand;
       }
-      group.appendChild(new Option(f.brand + ' — ' + f.name, f.id));
+      group.appendChild(new Option(f.name, f.id));
     });
     fillVariants();
   }
 
   function fillVariants() {
     const food = byId[foodSel.value];
+    // Закрытое поле на телефоне обрезает название, поэтому полное название под полем.
+    if (chosenEl) chosenEl.textContent = food ? food.brand + ' — ' + food.name : '';
     variantSel.textContent = '';
     if (food && food.variants.length > 1) {
       food.variants.forEach((v, i) => variantSel.appendChild(new Option(v.label, String(i))));

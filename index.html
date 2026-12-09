@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Подбор корма для питомца — ZooMag</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d3f'/%3E%3Cg fill='%23fbf6e9'%3E%3Cellipse cx='16' cy='21' rx='6.5' ry='5.5'/%3E%3Cellipse cx='8' cy='14' rx='2.6' ry='3.2'/%3E%3Cellipse cx='12.5' cy='9' rx='2.6' ry='3.2'/%3E%3Cellipse cx='19.5' cy='9' rx='2.6' ry='3.2'/%3E%3Cellipse cx='24' cy='14' rx='2.6' ry='3.2'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="description" content="Расскажите о питомце — подберём корм, наполнитель или аксессуары под его особенности и ваш бюджет.">
 <style>
 :root {
@@ -135,9 +136,11 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 .card-link { margin: 8px 0 0; font-weight: 700; }
 .card-link a { display: inline-block; padding: 12px 0; }
 .card-link a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.eyebrow { color: var(--muted); font-size: 0.875rem; margin-bottom: 0.5em; }
+.eyebrow { color: var(--muted); font-size: 0.9375rem; margin-bottom: 0.5em; }
 .hours { color: var(--muted); font-size: 0.9375rem; }
 .phone { margin-top: 4px; }
+/* Телефон и ссылка на сайт магазина: палец попадает, как в кнопки. */
+.phone a, footer a { display: inline-flex; align-items: center; min-height: 44px; }
 
 .card {
   background: var(--surface);
@@ -163,7 +166,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 #ask { background: var(--accent); color: var(--accent-contrast); }
 #ask a { color: var(--accent-contrast); }
 #ask .hours, #ask .note { color: var(--on-accent-muted); }
-#ask .note { font-size: 0.875rem; }
+#ask .note { font-size: 0.9375rem; }
 #ask .btn { border: 2px solid var(--surface); }
 #ask .btn-tg { background: var(--surface); color: var(--accent); }
 #ask .btn-viber { color: var(--on-viber); }
@@ -187,7 +190,13 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   font-size: 1.375rem;
   line-height: 1;
 }
-.theme-btn::before { content: var(--theme-icon); }
+.theme-icon::before { content: var(--theme-icon); }
+/* Подпись флажка: тема, которую он включает. Это всегда тема, противоположная системной. */
+.theme-name-light { display: none; }
+@media (prefers-color-scheme: dark) {
+  .theme-name-dark { display: none; }
+  .theme-name-light { display: block; }
+}
 .theme-toggle:focus-visible + .theme-btn { outline: 3px solid var(--text); outline-offset: 2px; }
 .visually-hidden {
   position: absolute;
@@ -208,10 +217,12 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 }
 .calc-field select:focus-visible, .calc-field input:focus-visible,
 .calc-species input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.calc-chosen { margin: -4px 0 12px; font-size: 0.9375rem; color: var(--muted); }
+.calc-chosen:empty { display: none; }
 .calc-result { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin: 16px 0 8px; }
 .calc-result.calc-hint { font-size: 1rem; font-weight: 400; color: var(--muted); }
-.calc-source { font-size: 0.9rem; color: var(--muted); margin: 4px 0; }
-.calc-note { font-size: 0.85rem; color: var(--muted); margin: 8px 0 0; }
+.calc-source { font-size: 0.9375rem; color: var(--muted); margin: 4px 0; }
+.calc-note { font-size: 0.9375rem; color: var(--muted); margin: 8px 0 0; }
 
 @media (min-width: 720px) {
   h1 { font-size: 2.5rem; }
@@ -226,7 +237,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 </head>
 <body>
 <input type="checkbox" id="theme-toggle" class="theme-toggle">
-<label for="theme-toggle" class="theme-btn"><span class="visually-hidden">Сменить тему: светлая или тёмная</span></label>
+<label for="theme-toggle" class="theme-btn"><span class="theme-icon" aria-hidden="true"></span><span class="visually-hidden theme-name-dark">Тёмная тема</span><span class="visually-hidden theme-name-light">Светлая тема</span></label>
 <header id="hero">
   <div class="container">
     <p class="eyebrow">ZooMag · подбираем корма с 2004 года</p>
@@ -323,6 +334,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
         <label><input type="radio" name="species" value="dog"> Собака</label>
       </div>
       <label class="calc-field">Корм <select id="calc-food"></select></label>
+      <p class="calc-chosen" id="calc-chosen"></p>
       <label class="calc-field">Вес питомца, кг <input id="calc-weight" type="text" inputmode="decimal" placeholder="например, 4,5" autocomplete="off"></label>
       <label class="calc-field" id="calc-variant-wrap" hidden><span id="calc-variant-label"></span> <select id="calc-variant"></select></label>
       <p class="calc-result" id="calc-result" aria-live="polite">Введите вес питомца</p>
@@ -416,6 +428,7 @@ function initCalculator(doc, data) {
   const variantSel = doc.getElementById('calc-variant');
   const resultEl = doc.getElementById('calc-result');
   const sourceEl = doc.getElementById('calc-source');
+  const chosenEl = doc.getElementById('calc-chosen');
   const speciesEls = Array.from(doc.querySelectorAll('input[name="species"]'));
   if (!card || !foodSel || !weightEl || !variantSel || !resultEl) return;
 
@@ -441,13 +454,15 @@ function initCalculator(doc, data) {
         foodSel.appendChild(group);
         groupBrand = f.brand;
       }
-      group.appendChild(new Option(f.brand + ' — ' + f.name, f.id));
+      group.appendChild(new Option(f.name, f.id));
     });
     fillVariants();
   }
 
   function fillVariants() {
     const food = byId[foodSel.value];
+    // Закрытое поле на телефоне обрезает название, поэтому полное название под полем.
+    if (chosenEl) chosenEl.textContent = food ? food.brand + ' — ' + food.name : '';
     variantSel.textContent = '';
     if (food && food.variants.length > 1) {
       food.variants.forEach((v, i) => variantSel.appendChild(new Option(v.label, String(i))));
