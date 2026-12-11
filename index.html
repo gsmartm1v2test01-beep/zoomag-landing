@@ -249,6 +249,9 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   background: var(--surface); color: var(--text); border: 1px solid var(--field); border-radius: var(--pill);
   font: inherit;
 }
+/* Раскрытый список на Windows иначе красит заголовки брендов системным серым, на тёмной теме их не видно. */
+.calc-field optgroup, .calc-field option { color: var(--text); background: var(--surface); }
+.calc-field optgroup { font-weight: 700; }
 .calc-field select:focus-visible, .calc-field input:focus-visible,
 .calc-species input:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
 .calc-species input { accent-color: var(--accent); }

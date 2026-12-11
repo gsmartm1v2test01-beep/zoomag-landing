@@ -38,6 +38,9 @@ check('serializeNorms escapes < so data cannot break the page', () => {
   assert(JSON.stringify(JSON.parse(out)) === JSON.stringify(obj), 'round-trips');
 });
 
+check('brand headings and items in the open food list use theme colours', () => {
+  assert(/\.calc-field optgroup, \.calc-field option \{ color: var\(--text\); background: var\(--surface\); \}/.test(html), 'optgroup/option colours');
+});
 check('hidden calc fields stay hidden despite display:block', () => {
   assert(/\.calc-field\[hidden\]\s*\{\s*display:\s*none/.test(html), '.calc-field[hidden] rule');
 });
