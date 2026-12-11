@@ -29,7 +29,8 @@
 | `src/calculator.js` | Исходник скрипта калькулятора |
 | `data/norms.json` | Нормы кормления: главное место, где правят данные |
 | `data/photo-tables.json`, `data/name-aliases.json` | Таблицы норм с фото упаковок и сопоставление названий |
-| `tools/build.mjs` | Вставляет `data/norms.json` и `src/calculator.js` в `index.html` между маркерами. Запускать после правки любого из них: `node tools/build.mjs` |
+| `data/brand-aliases.json` | Русские написания брендов для поиска корма («Роял Канин» → Royal Canin). Новый бренд латиницей без записи здесь не пройдёт тесты |
+| `tools/build.mjs` | Вставляет `data/norms.json` (вместе с `data/brand-aliases.json`) и `src/calculator.js` в `index.html` между маркерами. Запускать после правки любого из них: `node tools/build.mjs` |
 | `tools/build-norms.mjs`, `tools/wb-norms.mjs`, `tools/xlsx.mjs` | Собирают `data/norms.json` из выгрузки Wildberries и фото: `node tools/build-norms.mjs <путь к xlsx>` |
 | `tests/` | Проверки на Node без зависимостей: `node tests/run.mjs` |
 | `docs/superpowers/specs/` | Дизайн-документы: что делаем и почему |

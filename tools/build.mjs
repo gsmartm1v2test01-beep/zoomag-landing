@@ -1,4 +1,5 @@
-// Встраивает data/norms.json и src/calculator.js в index.html между маркерами. Идемпотентно.
+// Встраивает data/norms.json (с русскими написаниями брендов из data/brand-aliases.json)
+// и src/calculator.js в index.html между маркерами. Идемпотентно.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -9,6 +10,11 @@ const read = p => readFileSync(join(root, p), 'utf8').replace(/\r\n/g, '\n');
 // JSON одной строкой; «<» экранируется, чтобы «</script>» в данных не ломал страницу.
 export function serializeNorms(obj) {
   return JSON.stringify(obj).replace(/</g, '\\u003c');
+}
+
+// Данные страницы: нормы и русские написания брендов для поиска корма.
+export function pageData() {
+  return { ...JSON.parse(read('data/norms.json')), brandAliases: JSON.parse(read('data/brand-aliases.json')) };
 }
 
 function build() {
@@ -24,7 +30,7 @@ function build() {
   }
 
   inject('<!-- NORMS:START -->', '<!-- NORMS:END -->',
-    `<script type="application/json" id="norms-data">${serializeNorms(JSON.parse(read('data/norms.json')))}</script>`);
+    `<script type="application/json" id="norms-data">${serializeNorms(pageData())}</script>`);
   inject('<!-- CALC:START -->', '<!-- CALC:END -->',
     `<script>\n${read('src/calculator.js').trim()}\n</script>`);
 

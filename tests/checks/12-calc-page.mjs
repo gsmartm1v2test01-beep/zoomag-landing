@@ -22,7 +22,8 @@ check('inlined data and code are in sync', () => {
   const json = between('<script type="application/json" id="norms-data">', '</script>');
   assert(!json.includes('</'), 'no </ in json');
   const file = JSON.parse(readFileSync(new URL('../../data/norms.json', import.meta.url), 'utf8'));
-  assert(JSON.stringify(JSON.parse(json)) === JSON.stringify(file), 'json in sync');
+  const { brandAliases, ...norms } = JSON.parse(json);
+  assert(JSON.stringify(norms) === JSON.stringify(file), 'json in sync');
   const code = between('<!-- CALC:START -->', '<!-- CALC:END -->');
   const src = readFileSync(new URL('../../src/calculator.js', import.meta.url), 'utf8');
   assert(code.replace(/\r\n/g, '\n').includes(src.replace(/\r\n/g, '\n').trim()), 'code in sync (run node tools/build.mjs)');

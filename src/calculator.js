@@ -46,6 +46,29 @@ function formatResult(r) {
   return `≈ ${lo}–${hi} г в день · ≈ ${fmtKg(lo)}–${fmtKg(hi)} кг в месяц`;
 }
 
+// Слова строки для поиска: строчные, ё как е, апостроф не делит слово (Nature's → natures).
+function searchWords(s) {
+  return String(s).toLowerCase().replace(/ё/g, 'е').replace(/['’]/g, '')
+    .split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+}
+
+// Кириллица латиницей по буквам: «стерил» → «steril». Названия кормов почти все латиницей.
+const CYR_TO_LATIN = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ж: 'zh', з: 'z', и: 'i', й: 'i', к: 'k',
+  л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'h', ц: 'c',
+  ч: 'ch', ш: 'sh', щ: 'sch', ъ: '', ы: 'y', ь: '', э: 'e', ю: 'yu', я: 'ya' };
+const toLatin = w => w.replace(/[а-я]/g, c => CYR_TO_LATIN[c]);
+
+// Подходит ли корм под запрос: с каждого слова запроса (или его латинского написания) начинается
+// какое-то слово бренда, названия или русского написания бренда (aliases: { 'Royal Canin': ['Роял Канин'] }).
+function foodMatches(food, query, aliases) {
+  const ruBrand = (aliases && aliases[food.brand]) || [];
+  const words = searchWords([food.brand, food.name, ...ruBrand].join(' '));
+  return searchWords(query).every(q => {
+    const latin = toLatin(q);
+    return words.some(w => w.startsWith(q) || (latin && w.startsWith(latin)));
+  });
+}
+
 // Интерфейс карточки: список кормов выбранного вида, варианты, пересчёт на лету.
 function initCalculator(doc, data) {
   const card = doc.getElementById('calc');
@@ -58,6 +81,8 @@ function initCalculator(doc, data) {
   const sourceEl = doc.getElementById('calc-source');
   const chosenEl = doc.getElementById('calc-chosen');
   const variantChosenEl = doc.getElementById('calc-variant-chosen');
+  const searchEl = doc.getElementById('calc-search');
+  const searchEmptyEl = doc.getElementById('calc-search-empty');
   const speciesEls = Array.from(doc.querySelectorAll('input[name="species"]'));
   if (!card || !foodSel || !weightEl || !variantSel || !resultEl) return;
 
@@ -72,8 +97,10 @@ function initCalculator(doc, data) {
   }
 
   function fillFoods() {
+    const query = searchEl ? searchEl.value : '';
+    const prev = foodSel.value;
     foodSel.textContent = '';
-    const list = foods.filter(f => f.species === species())
+    const list = foods.filter(f => f.species === species() && foodMatches(f, query, data.brandAliases))
       .sort((a, b) => a.brand.localeCompare(b.brand, 'ru') || a.name.localeCompare(b.name, 'ru'));
     let group = null, groupBrand = null;
     list.forEach(f => {
@@ -85,6 +112,9 @@ function initCalculator(doc, data) {
       }
       group.appendChild(new Option(f.name, f.id));
     });
+    // Пересборка сбрасывает выбор на первый пункт: возвращаем прежний, если он остался в списке.
+    if (list.some(f => f.id === prev)) foodSel.value = prev;
+    if (searchEmptyEl) searchEmptyEl.hidden = list.length > 0;
     fillVariants();
   }
 
@@ -114,6 +144,9 @@ function initCalculator(doc, data) {
   function update() {
     const food = byId[foodSel.value];
     sourceEl.textContent = food ? 'По таблице производителя: ' + food.sourceNote : '';
+    // Корм не выбран (список пуст, обычно поиск ничего не нашёл): результата нет,
+    // под полем поиска в этом случае ссылка «Напишите нам».
+    if (!food) return showHint('');
     const raw = weightEl.value;
     if (raw.trim() === '') return showHint('Введите вес питомца');
     const kg = parseWeight(raw);
@@ -137,6 +170,7 @@ function initCalculator(doc, data) {
   foodSel.addEventListener('change', () => { fillVariants(); update(); });
   variantSel.addEventListener('change', () => { showVariant(); update(); });
   weightEl.addEventListener('input', update);
+  if (searchEl) searchEl.addEventListener('input', () => { fillFoods(); update(); });
 
   card.hidden = false;
   fillFoods();
@@ -147,4 +181,4 @@ if (typeof document !== 'undefined') {
   initCalculator(document, JSON.parse(document.getElementById('norms-data').textContent));
 }
 
-if (typeof module !== 'undefined') module.exports = { parseWeight, normFor, formatResult, initCalculator };
+if (typeof module !== 'undefined') module.exports = { parseWeight, normFor, formatResult, foodMatches, initCalculator };
