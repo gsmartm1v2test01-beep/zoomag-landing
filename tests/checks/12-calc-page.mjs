@@ -6,8 +6,9 @@ const between = (a, b) => { const i = html.indexOf(a), j = html.indexOf(b); asse
 check('calc card in #month, hidden without JS', () => {
   const s = section('month');
   assert(/<article class="card calc" id="calc" hidden>/.test(s), 'card hidden');
-  assert(s.indexOf('id="calc"') < s.indexOf('Попросите посчитать'), 'before link');
-  assert(s.includes('Ориентир производителя для взрослых животных. Котятам, щенкам и при болезнях норма другая — спросите нас или ветеринара.'), 'note');
+  assert(s.indexOf('посчитаем в чате') < s.indexOf('id="calc"'), 'intro with chat link above calculator');
+  assert(s.includes('Ориентир для взрослых животных. Котятам, щенкам и при болезнях — спросите нас или ветеринара.'), 'note');
+  assert((s.match(/class="calc-note"/g) || []).length === 1, 'one note line under calculator');
   for (const id of ['calc-food', 'calc-weight', 'calc-variant', 'calc-result']) assert(s.includes(`id="${id}"`), id);
 });
 check('scripts: one inline code + one json, nothing external', () => {

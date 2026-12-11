@@ -240,7 +240,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 #hero { padding-top: 72px; text-align: center; }
 #hero .actions { justify-content: center; }
 #hero h1 + p { font-size: 1.3125rem; line-height: 1.19; letter-spacing: 0.01em; }
-.calc { margin: 20px 0; }
+.calc { margin: 28px 0 0; }
 .calc-species { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0; }
 .calc-species label { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; }
 .calc-field { display: block; margin: 12px 0; }
@@ -354,24 +354,7 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 <section id="month">
   <div class="container">
     <h2>Смотрим не на цену пачки, а на то, на сколько её хватит</h2>
-    <p>Суточная порция у разных кормов разная. Калькулятор покажет, сколько корма уйдёт за месяц, а во сколько обойдётся месяц, посчитаем в чате по ценам из наличия.</p>
-    <div class="grid grid-3">
-      <article class="card">
-        <span class="ico" aria-hidden="true">⚖️</span>
-        <h3>Порция у каждого корма своя</h3>
-        <p>Она зависит от корма и от веса питомца.</p>
-      </article>
-      <article class="card">
-        <span class="ico" aria-hidden="true">📋</span>
-        <h3>Считаем по таблице производителя</h3>
-        <p>Берём норму для веса вашего питомца.</p>
-      </article>
-      <article class="card">
-        <span class="ico" aria-hidden="true">🧮</span>
-        <h3>Показываем, сколько выйдет в месяц</h3>
-        <p>Так сравнивать честнее.</p>
-      </article>
-    </div>
+    <p>Суточная порция у разных кормов разная. Калькулятор покажет, сколько корма уйдёт за месяц, а во сколько обойдётся месяц, <a href="#ask">посчитаем в чате</a> по ценам из наличия.</p>
     <article class="card calc" id="calc" hidden>
       <h3>Сколько корма нужно в день</h3>
       <div class="calc-species" role="radiogroup" aria-label="Кто у вас">
@@ -387,10 +370,8 @@ footer { color: var(--muted); font-size: 0.9375rem; }
       <p class="calc-chosen" id="calc-variant-chosen"></p>
       <p class="calc-result" id="calc-result" aria-live="polite">Введите вес питомца</p>
       <p class="calc-source" id="calc-source"></p>
-      <p class="calc-note">Ориентир производителя для взрослых животных. Котятам, щенкам и при болезнях норма другая — спросите нас или ветеринара.</p>
-      <p class="calc-note"><a href="https://gsmartm1v2test01-beep.github.io/zoomag-mvp/">Не знаете, какой корм взять? Подберите сами по нескольким вопросам</a></p>
+      <p class="calc-note">Ориентир для взрослых животных. Котятам, щенкам и при болезнях — спросите нас или ветеринара.</p>
     </article>
-    <p><a href="#ask">Попросите посчитать для вашего питомца</a></p>
   </div>
 </section>
 <section id="ask">
