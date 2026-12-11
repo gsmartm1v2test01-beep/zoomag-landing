@@ -15,7 +15,9 @@ check('problem: 4 cards 2x2', () => {
 });
 check('how: 3 steps', () => {
   const s = section('how'), t = text(s);
-  assert(/<h2>Как мы подбираем<\/h2>/.test(s), 'h2');
+  assert(/<h2>Как мы подбираем корм, наполнитель и аксессуары<\/h2>/.test(s), 'h2');
+  assert(/<h3>Учтём бюджет<\/h3>/.test(s), 'step 2 title');
+  assert(t.includes('Наполнитель и аксессуары: по ценовой категории'), 'step 2 covers litter and accessories');
   assert(s.includes('class="grid grid-3"') && cards(s) === 3, '3 cards in grid-3');
   for (const w of ['порода', 'возраст', 'аллерги', 'премиум', 'суперпремиум', 'холистик', 'влажн', '2–3'])
     assert(t.includes(w), w);
