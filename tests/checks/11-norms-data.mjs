@@ -12,6 +12,8 @@ check('norms: shape and monotonic', () => {
     assert(f.species === 'cat' || f.species === 'dog', f.id + ' species');
     assert(f.sourceNote && (f.source === 'photo' || f.source === 'wb'), f.id + ' source');
     const k = f.brand + '|' + f.name + '|' + f.species; assert(!keys.has(k), 'duplicate ' + k); keys.add(k);
+    // Смешанное кормление (Almo Nature, кошки): слова производителя вместо таблицы.
+    if (f.mixed) { assert(f.variants.length === 0, f.id + ' mixed has no table'); continue; }
     assert(f.variants.length === 1 || f.variantLabel, f.id + ' variantLabel');
     for (const v of f.variants) {
       assert(v.points.length >= 2, f.id + ' points');
@@ -39,6 +41,16 @@ check('norms: photo values', () => {
   assert(JSON.stringify(bc(/морской рыбой/).variants[0].points[0]) === '[3,44]', 'brit care sea fish: weight control table');
   assert(JSON.stringify(bc(/anti-?hair/i).variants[0].points[0]) === '[3,56]', 'brit care anti-hairball own table');
   assert(bc(/urinary/i).variants[0].points[0][1] === 43 && bc(/indoor/i).variants[0].points[0][1] === 58, 'brit care urinary, indoor own tables');
+});
+check('norms: Almo Nature cats — maker words on mixed feeding from the packs (owner, 11.12.2026)', () => {
+  const almo = F.filter(f => f.brand === 'Almo Nature' && f.species === 'cat');
+  assert(almo.length >= 5, 'Almo cat foods from WB, got ' + almo.length);
+  for (const f of almo) {
+    assert(f.mixed === 'Almo Nature советует смешанное кормление: кошке 4 кг в день — 110 г влажного и 35 г сухого корма.', f.id + ' mixed text');
+    assert(f.source === 'photo' && f.sourceNote === 'фото упаковки, 03.12.2026', f.id + ' source: ' + f.sourceNote);
+  }
+  assert(!F.some(f => f.mixed && f.species === 'dog'), 'Almo dogs keep their tables');
+  assert(F.filter(f => f.brand === 'Almo Nature' && f.species === 'dog').every(f => f.variants.length), 'dog tables intact');
 });
 check('norms: no therapeutic diets', () => {
   assert(!F.some(f => /при заболеван|печен|почеч|renal|hepatic|gastro|жкт|vet ?solution|мочекамен|obesity|hypoallergenic|гипоаллерген/iu.test(f.name)), 'no therapeutic diets');

@@ -141,27 +141,33 @@ function initCalculator(doc, data) {
     variantChosenEl.textContent = v ? v.label : '';
   }
 
+  // Подсказка вместо результата со ссылкой «уточните у нас в чате».
+  function hintWithChat(text) {
+    showHint(text);
+    const a = doc.createElement('a');
+    a.href = '#ask';
+    a.textContent = 'уточните у нас в чате';
+    resultEl.appendChild(a);
+  }
+
   function update() {
     const food = byId[foodSel.value];
-    sourceEl.textContent = food ? 'По таблице производителя: ' + food.sourceNote : '';
     // Корм не выбран (список пуст, обычно поиск ничего не нашёл): результата нет,
     // под полем поиска в этом случае ссылка «Напишите нам».
-    if (!food) return showHint('');
+    if (!food) { sourceEl.textContent = ''; return showHint(''); }
+    // Нормы только сухого корма производитель не даёт: показываем его слова о смешанном кормлении.
+    if (food.mixed) {
+      sourceEl.textContent = 'Источник: ' + food.sourceNote;
+      return hintWithChat(food.mixed + ' Нормы только для сухого корма на упаковке нет — ');
+    }
+    sourceEl.textContent = 'По таблице производителя: ' + food.sourceNote;
     const raw = weightEl.value;
     if (raw.trim() === '') return showHint('Введите вес питомца');
     const kg = parseWeight(raw);
     if (kg === null) return showHint('Введите вес числом, например 4,5');
-    const variant = food && (food.variants[Number(variantSel.value) || 0] || food.variants[0]);
+    const variant = food.variants[Number(variantSel.value) || 0] || food.variants[0];
     const norm = variant ? normFor(variant.points, kg) : null;
-    if (norm === null) {
-      resultEl.className = 'calc-result calc-hint';
-      resultEl.textContent = 'Для такого веса в таблице производителя нормы нет — ';
-      const a = doc.createElement('a');
-      a.href = '#ask';
-      a.textContent = 'уточните у нас в чате';
-      resultEl.appendChild(a);
-      return;
-    }
+    if (norm === null) return hintWithChat('Для такого веса в таблице производителя нормы нет — ');
     resultEl.className = 'calc-result';
     resultEl.textContent = formatResult(norm);
   }

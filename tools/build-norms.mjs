@@ -81,10 +81,13 @@ for (const t of tables) { photoUsed.set(t.key, []); if (t.match) { t._inc = rc(t
 
 const review = [];
 const stat = { ok: 0, 'спорно': 0, 'нет': 0 };
+// Запись с полем mixed — не таблица, а слова производителя о смешанном кормлении (Almo Nature, кошки):
+// нормы только сухого корма на пачке нет, калькулятор показывает эти слова вместо граммов.
 const photoFood = (t, brand, name, species, note) => ({
   brand, name, species, source: 'photo', sourceNote: note,
+  ...(t.mixed ? { mixed: t.mixed } : {}),
   ...(t.variantLabel ? { variantLabel: t.variantLabel } : {}),
-  variants: t.variants.map((v) => ({ label: v.label, points: v.points.map((p) => [...p]) })),
+  variants: (t.variants || []).map((v) => ({ label: v.label, points: v.points.map((p) => [...p]) })),
 });
 
 const wbCandidates = [];
@@ -116,7 +119,7 @@ for (const t of tables) {
   if (t.standalone) { push(photoFood(t, t.brand, t.standalone.name, t.species, NOTE_PACK(t))); photoUsed.get(t.key).push({ brand: t.brand, name: t.standalone.name, standalone: true }); continue; }
   const used = photoUsed.get(t.key);
   if (!used.length) { emptyMatch.push(t.key); push(photoFood(t, t.brand, t.fallbackName, t.species, NOTE_PACK(t))); photoUsed.get(t.key).push({ brand: t.brand, name: t.fallbackName, fallback: true }); continue; }
-  const note = used.length === 1 ? NOTE_PACK(t) : NOTE_LINE(t);
+  const note = used.length === 1 || t.mixed ? NOTE_PACK(t) : NOTE_LINE(t);
   for (const u of used) push(photoFood(t, u.brand, u.name, u.species, note));
 }
 const photoCount = out.length;
@@ -134,7 +137,7 @@ for (const f of out) {
   while (ids.has(id)) id = `${base}-${n++}`;
   ids.add(id); f.id = id;
 }
-const ordered = out.map((f) => ({ id: f.id, brand: f.brand, name: f.name, species: f.species, source: f.source, sourceNote: f.sourceNote, ...(f.variantLabel ? { variantLabel: f.variantLabel } : {}), variants: f.variants }))
+const ordered = out.map((f) => ({ id: f.id, brand: f.brand, name: f.name, species: f.species, source: f.source, sourceNote: f.sourceNote, ...(f.mixed ? { mixed: f.mixed } : {}), ...(f.variantLabel ? { variantLabel: f.variantLabel } : {}), variants: f.variants }))
   .sort((a, b) => a.brand.localeCompare(b.brand, 'ru') || a.name.localeCompare(b.name, 'ru') || a.species.localeCompare(b.species));
 
 mkdirSync(join(root, 'docs/norms'), { recursive: true });
