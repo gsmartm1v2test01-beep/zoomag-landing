@@ -25,7 +25,8 @@ check('how: 3 steps', () => {
 });
 check('month: price of month, no numbers', () => {
   const s = section('month'), t = text(s);
-  assert(/<h2>Смотрим не на цену пачки, а на цену месяца<\/h2>/.test(s), 'h2');
+  assert(/<h2>Смотрим не на цену пачки, а на то, на сколько её хватит<\/h2>/.test(s), 'h2');
+  assert(t.includes('Калькулятор покажет, сколько корма уйдёт за месяц, а во сколько обойдётся месяц, посчитаем в чате по ценам из наличия.'), 'intro: grams here, price in chat');
   assert(s.includes('class="grid grid-3"') && cards(s) === 3, '3 cards');
   assert(/<a href="#ask">Попросите посчитать для вашего питомца<\/a>/.test(s), 'link to #ask');
   assert(!/\d+\s*(г|кг|руб|BYN)(?!\p{L})/u.test(t), 'no grams or prices');
