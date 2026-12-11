@@ -10,11 +10,11 @@ check('doctype, lang, meta', () => {
   assert(/<meta name="description" content="[^"]+"/.test(html), 'description');
 });
 check('sections in order', () => {
-  const ids = ['hero', 'problem', 'how', 'month', 'ask'];
+  const ids = ['hero', 'problem', 'month', 'ask'];
   const pos = ids.map(id => html.indexOf(`id="${id}"`));
   assert(pos.every(p => p > 0), 'all ids present');
   assert(pos.every((p, i) => i === 0 || p > pos[i - 1]), 'order');
-  assert(html.indexOf('<footer') > pos[4], 'footer last');
+  assert(html.indexOf('<footer') > pos[pos.length - 1], 'footer last');
 });
 check('nothing external', () => {
   assert(!/<script[^>]*\bsrc=/i.test(html), 'no external script');

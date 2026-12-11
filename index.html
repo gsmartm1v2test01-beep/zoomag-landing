@@ -134,7 +134,7 @@ a { color: var(--link); text-underline-offset: 3px; }
   padding: 0 16px;
 }
 header, section, footer { padding: 56px 0; }
-#problem, #month, footer { background: var(--alt); }
+#problem, footer { background: var(--alt); }
 footer { color: var(--muted); font-size: 0.9375rem; }
 
 .actions {
@@ -183,7 +183,6 @@ footer { color: var(--muted); font-size: 0.9375rem; }
   overflow-wrap: anywhere;
 }
 .grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 32px 0; }
-.step { display: block; font-size: 2.5rem; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 8px; color: var(--link); }
 .ico { display: block; font-size: 2.5rem; line-height: 1.2; margin-bottom: 8px; }
 .tray-icon { display: block; width: 3.5rem; height: 3rem; }
 .tray-sand { fill: var(--sand); }
@@ -298,50 +297,29 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 <main>
 <section id="problem">
   <div class="container">
-    <h2>С чем к нам приходят</h2>
+    <h2>С чем поможем</h2>
+    <p>Учтём возраст, здоровье, вкусы питомца и ваш бюджет.</p>
     <div class="grid grid-2">
       <article class="card">
         <span class="ico" aria-hidden="true">🐱</span>
-        <h3>«Кошку стерилизовали. Нужен специальный корм или подойдёт обычный?»</h3>
-        <p>Уточним возраст, вес и что кошка ела раньше, и объясним, чем отличаются корма для стерилизованных.</p>
+        <h3>«Кошку стерилизовали — нужен особый корм?»</h3>
+        <p>Объясним разницу и подберём подходящий.</p>
       </article>
       <article class="card">
         <span class="ico" aria-hidden="true">🐶</span>
-        <h3>«У собаки аллергия? Какой корм подойдёт?»</h3>
-        <p>Уточним, на что реакция, и подберём корм без этих ингредиентов. Если аллергию ещё не подтвердил ветеринар — начните с него.</p>
+        <h3>«У собаки аллергия»</h3>
+        <p>Подберём корм без того, на что реакция. Если аллергию не подтвердил ветеринар — начните с него.</p>
       </article>
       <article class="card">
         <span class="ico" aria-hidden="true"><svg class="tray-icon" viewBox="0 0 48 40" width="44" height="37"><circle class="tray-sand" cx="24" cy="7" r="1.3"/><circle class="tray-sand" cx="16" cy="10.5" r="1.6"/><circle class="tray-sand" cx="31" cy="9.5" r="1.5"/><path class="tray-sand" d="M7 20 Q14 11 24 13 Q34 11 41 20 Z"/><path class="tray-body" d="M5 22 H43 L40 35.5 Q39.5 38 37 38 H11 Q8.5 38 8 35.5 Z"/><rect class="tray-rim" x="2" y="18" width="44" height="6" rx="3"/></svg></span>
-        <h3>«Какой наполнитель взять: комкующийся или впитывающий?»</h3>
-        <p>Расскажем о видах наполнителей и о разнице между ними, чтобы вы выбрали под свой лоток.</p>
+        <h3>«Комкующийся или впитывающий наполнитель?»</h3>
+        <p>Расскажем о видах наполнителей и поможем выбрать под ваш лоток.</p>
         <p class="card-link"><a href="https://gsmartm1v2test01-beep.github.io/zoomag-mvp/litter.html">Подобрать наполнитель →</a></p>
       </article>
       <article class="card">
         <span class="ico" aria-hidden="true"><svg class="bowl-icon" viewBox="0 0 48 40" width="56" height="48"><rect class="meat" x="8" y="12" width="11" height="9" rx="2.5"/><rect class="meat" x="19" y="8" width="11" height="11" rx="2.5"/><rect class="meat" x="29" y="12" width="10" height="9" rx="2.5"/><circle class="carrot" cx="17" cy="11" r="3.2"/><circle class="carrot" cx="35" cy="11.5" r="2.8"/><circle class="pea" cx="12" cy="11" r="1.7"/><circle class="pea" cx="26" cy="17" r="1.8"/><circle class="pea" cx="40" cy="17" r="1.6"/><circle class="pea" cx="27" cy="7" r="1.5"/><path class="bowl" d="M4 22 H44 Q42 36 30 37 H18 Q6 36 4 22 Z"/><rect class="bowl-rim" x="2" y="19" width="44" height="5" rx="2.5"/></svg></span>
-        <h3>«Какой влажный корм выбрать, чтобы ел с удовольствием и было полезно?»</h3>
-        <p>Подберём по назначению (для стерилизованных, для чувствительного пищеварения, для котят и других), по любимым вкусам и по качеству.</p>
-      </article>
-    </div>
-  </div>
-</section>
-<section id="how">
-  <div class="container">
-    <h2>Как мы подбираем корм, наполнитель и аксессуары</h2>
-    <div class="grid grid-3">
-      <article class="card">
-        <span class="step">1</span>
-        <h3>Расспросим</h3>
-        <p>Вид животного, порода, возраст, особенности здоровья, чем кормили раньше, любимые вкусы, аллергии и исключения.</p>
-      </article>
-      <article class="card">
-        <span class="step">2</span>
-        <h3>Учтём бюджет</h3>
-        <p>Корм: премиум, суперпремиум или холистик, сухой и влажный. Наполнитель и аксессуары: по ценовой категории.</p>
-      </article>
-      <article class="card">
-        <span class="step">3</span>
-        <h3>Дадим 2–3 варианта</h3>
-        <p>Подберём 2–3 варианта из наличия и объясним разницу.</p>
+        <h3>«Какой влажный корм выбрать?»</h3>
+        <p>Подберём под особенности и любимые вкусы питомца.</p>
       </article>
     </div>
     <p class="pick-lead">Или подберите сами — по нескольким вопросам:</p>
@@ -353,8 +331,8 @@ footer { color: var(--muted); font-size: 0.9375rem; }
 </section>
 <section id="month">
   <div class="container">
-    <h2>Смотрим не на цену пачки, а на то, на сколько её хватит</h2>
-    <p>Суточная порция у разных кормов разная. Калькулятор покажет, сколько корма уйдёт за месяц, а во сколько обойдётся месяц, <a href="#ask">посчитаем в чате</a> по ценам из наличия.</p>
+    <h2>Калькулятор корма</h2>
+    <p>Считает, сколько корма уйдёт в день и за месяц, по таблице производителя. Стоимость не считает — цену месяца <a href="#ask">посчитаем в чате</a>.</p>
     <article class="card calc" id="calc" hidden>
       <h3>Сколько корма нужно в день</h3>
       <div class="calc-species" role="radiogroup" aria-label="Кто у вас">

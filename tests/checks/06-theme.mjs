@@ -4,7 +4,7 @@ const css = (html.match(/<style>([\s\S]*?)<\/style>/) || [])[1] || '';
 
 check('dog card is about allergy, with vet first', () => {
   const t = text(section('problem'));
-  assert(t.includes('У собаки аллергия? Какой корм подойдёт?'), 'dog allergy question');
+  assert(t.includes('«У собаки аллергия»'), 'dog allergy question');
   assert(t.includes('ветеринар'), 'vet mentioned on allergy card');
   assert(!t.includes('полнот'), 'obesity card removed');
 });

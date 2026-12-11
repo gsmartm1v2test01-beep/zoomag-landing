@@ -1,32 +1,28 @@
-import { section, text, check } from '../lib.mjs';
+import { html, section, text, check } from '../lib.mjs';
 const assert = (c, m) => { if (!c) throw new Error(m); };
 const cards = s => (s.match(/<article class="card"/g) || []).length;
 const emojiOk = s => { const bare = s.replace(/<span class="ico" aria-hidden="true">[^<]*<\/span>/g, '');
   return !/\p{Extended_Pictographic}/u.test(text(bare)); };
 
-check('problem: 4 cards 2x2', () => {
+check('problem: what we help with, short, with self-service buttons', () => {
   const s = section('problem'), t = text(s);
-  assert(/<h2>С чем к нам приходят<\/h2>/.test(s), 'h2');
+  assert(/<h2>С чем поможем<\/h2>/.test(s), 'h2');
+  assert(t.includes('Учтём возраст, здоровье, вкусы питомца и ваш бюджет.'), 'one line instead of the how-we-pick steps');
   assert(s.includes('class="grid grid-2"') && cards(s) === 4, '4 cards in grid-2');
   for (const q of ['Кошку стерилизовали', 'У собаки аллергия', 'наполнитель', 'влажный корм'])
     assert(t.includes(q), q);
-  for (const w of ['назначени', 'вкус', 'качеств']) assert(t.includes(w), 'wet food: ' + w);
+  assert(t.includes('Если аллергию не подтвердил ветеринар — начните с него.'), 'vet fact kept');
+  assert(!t.includes('2–3'), '2–3 variants is said on the first screen, not repeated');
+  assert(t.split(/\s+/).length < 120, 'short: ' + t.split(/\s+/).length + ' words');
   assert(emojiOk(s), 'emoji wrapped in .ico');
 });
-check('how: 3 steps', () => {
-  const s = section('how'), t = text(s);
-  assert(/<h2>Как мы подбираем корм, наполнитель и аксессуары<\/h2>/.test(s), 'h2');
-  assert(/<h3>Учтём бюджет<\/h3>/.test(s), 'step 2 title');
-  assert(t.includes('Наполнитель и аксессуары: по ценовой категории'), 'step 2 covers litter and accessories');
-  assert(s.includes('class="grid grid-3"') && cards(s) === 3, '3 cards in grid-3');
-  for (const w of ['порода', 'возраст', 'аллерги', 'премиум', 'суперпремиум', 'холистик', 'влажн', '2–3'])
-    assert(t.includes(w), w);
-  assert(emojiOk(s), 'emoji wrapped in .ico');
+check('how: merged into problem', () => {
+  assert(!html.includes('id="how"'), 'no separate how-we-pick section');
 });
 check('month: price of month, no numbers', () => {
   const s = section('month'), t = text(s);
-  assert(/<h2>Смотрим не на цену пачки, а на то, на сколько её хватит<\/h2>/.test(s), 'h2');
-  assert(t.includes('Калькулятор покажет, сколько корма уйдёт за месяц, а во сколько обойдётся месяц, посчитаем в чате по ценам из наличия.'), 'intro: grams here, price in chat');
+  assert(/<h2>Калькулятор корма<\/h2>/.test(s), 'h2');
+  assert(t.includes('Считает, сколько корма уйдёт в день и за месяц, по таблице производителя. Стоимость не считает — цену месяца посчитаем в чате'), 'intro: consumption, not cost');
   assert(!s.includes('class="grid'), 'no explainer cards: calculator speaks for itself');
   assert(s.includes('<a href="#ask">посчитаем в чате</a>'), 'link to #ask in intro');
   assert(!s.includes('Попросите посчитать'), 'no separate link line under calculator');
